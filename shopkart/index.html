@@ -432,6 +432,67 @@ body.no-scroll { overflow: hidden; }
 .line-tile .art.photo { width: 100%; height: 100%; }
 @media (max-width: 720px) { .dept .art.photo { height: 96px; } }
 
+/* ---------- ShopKart Assistant (chatbot) ---------- */
+.bot { position: fixed; right: 20px; bottom: 20px; z-index: 45; font-size: .95rem; }
+.bot-launch { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px 12px 14px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 650 .95rem var(--body); cursor: pointer; box-shadow: 0 12px 30px rgba(10, 22, 28, .3); }
+.bot-launch .icon { width: 1.5em; height: 1.5em; color: var(--marigold); }
+.bot-launch:hover { background: var(--ink-2); }
+.bot-open .bot-launch { display: none; }
+.bot-panel { width: min(390px, calc(100vw - 24px)); height: min(600px, calc(100vh - 110px)); display: flex; flex-direction: column; background: var(--surface); border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(10, 22, 28, .32); border: 1px solid var(--line); animation: bot-in .2s ease-out; }
+.bot-panel[hidden] { display: none; }
+@keyframes bot-in { from { opacity: 0; transform: translateY(12px); } }
+.bot-head { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; background: var(--ink); color: #fff; }
+.bot-head b { display: block; font-family: var(--display); font-size: 1.05rem; }
+.bot-head span:not(.bot-avatar) { display: block; font-size: .8rem; color: #b9cccb; }
+.bot-head > div { flex: 1; }
+.bot-avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--marigold); color: var(--ink); }
+.bot-avatar .icon { width: 22px; height: 22px; }
+.bot-close { width: 34px; height: 34px; background: transparent; border-color: rgba(255, 255, 255, .25); color: #fff; }
+.bot-log { flex: 1; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; background: var(--mist); }
+.bot-msg { max-width: 88%; padding: 10px 13px; border-radius: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.bot-msg p { margin: 0 0 .5em; }
+.bot-msg p:last-child, .bot-msg ul:last-child { margin-bottom: 0; }
+.bot-them { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.bot-user { align-self: flex-end; background: var(--peacock); color: #fff; border-bottom-right-radius: 4px; }
+.bot-link { font-weight: 650; }
+.bot-list { margin: 4px 0 8px; padding-left: 18px; }
+.bot-list li { margin: 2px 0; }
+.bot-cards { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 8px; }
+.bot-card { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px; border-radius: 12px; background: var(--mist); }
+.bot-pic { width: 56px; height: 56px; border-radius: 9px; overflow: hidden; display: grid; place-items: center; background: #d9ecea; }
+.bot-pic .art { width: 100%; height: 100%; }
+.bot-pic .art.photo { object-fit: cover; }
+.bot-name { display: block; font-weight: 650; color: var(--ink); text-decoration: none; line-height: 1.25; }
+.bot-name:hover { color: var(--peacock); text-decoration: underline; }
+.bot-meta { margin: 2px 0 0 !important; font-size: .82rem; color: var(--muted); }
+.bot-meta b { color: var(--ink); font-size: .9rem; }
+.bot-off { color: var(--chilli); font-weight: 650; }
+.bot-add { width: 36px; height: 36px; padding: 0; border-radius: 50%; }
+.bot-table { width: 100%; border-collapse: collapse; font-size: .84rem; margin: 4px 0 8px; }
+.bot-table th, .bot-table td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.bot-table tr:first-child th { font-weight: 650; }
+.bot-table th[scope="row"] { color: var(--muted); font-weight: 500; white-space: nowrap; }
+.bot-dots { display: inline-flex; gap: 4px; padding: 4px 0; }
+.bot-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: bot-dot 1s infinite ease-in-out; }
+.bot-dots i:nth-child(2) { animation-delay: .15s; }
+.bot-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes bot-dot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.bot-chips { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; border-top: 1px solid var(--line); background: var(--surface); scrollbar-width: none; }
+.bot-chip { flex: none; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 .82rem var(--body); cursor: pointer; }
+.bot-chip:hover { border-color: var(--peacock); color: var(--peacock); }
+.bot-form { display: flex; gap: 8px; padding: 10px 12px 12px; background: var(--surface); }
+.bot-form input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; color: var(--ink); }
+.bot-form input:focus { outline: 2px solid var(--peacock); outline-offset: 0; border-color: var(--peacock); }
+.bot-send { padding: 0 14px; }
+@media (max-width: 719px) {
+  .bot { right: 12px; bottom: 12px; }
+  .bot-launch span { display: none; }
+  .bot-launch { padding: 14px; }
+  .bot-open { left: 0; right: 0; bottom: 0; }
+  .bot-panel { width: 100%; height: 82vh; border-radius: 18px 18px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .bot-panel, .bot-dots i { animation: none; } }
+
 .runs-here { display: block; margin-top: 6px; }
 .runs-here button { background: none; border: 0; color: #f5c56b; text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
   </style>
@@ -459,6 +520,8 @@ body.no-scroll { overflow: hidden; }
 // Icons from Lucide (https://lucide.dev), ISC licence: see vendor/LICENSE-lucide.txt.
 // Bundled here (not loaded from a CDN) because the site only allows its own files.
 const ICONS = {
+ "bot": "<path d=\"M12 8V4H8\" /> <rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\" /> <path d=\"M2 14h2\" /> <path d=\"M20 14h2\" /> <path d=\"M15 13v2\" /> <path d=\"M9 13v2\" />",
+ "send": "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /> <path d=\"m21.854 2.147-10.94 10.939\" />",
  "speaker": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <path d=\"M12 6h.01\" /> <circle cx=\"12\" cy=\"14\" r=\"4\" /> <path d=\"M12 14h.01\" />",
  "tv": "<path d=\"m17 2-5 5-5-5\" /> <rect width=\"20\" height=\"15\" x=\"2\" y=\"7\" rx=\"2\" />",
  "headphones": "<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\" />",
@@ -1946,6 +2009,365 @@ document.addEventListener('toggle', (event) => {
 window.addEventListener('hashchange', () => { closeDrawer(); showSuggest(false); chrome(); render(true); });
 document.body.insertAdjacentHTML('afterbegin', `<svg class="art-defs" aria-hidden="true" focusable="false">${ART_DEFS}</svg>`);
 refresh().catch((e) => notify(e.message, true));
+
+// ShopKart Assistant: a shopping chatbot built into the page.
+// It runs entirely in the browser with no outside AI service. Each message goes through a small
+// natural-language pipeline:
+//   1. normalise the text and correct spelling against the shop's own words (edit distance),
+//   2. pull out entities: products, department, colour, price limits, sort order, order number,
+//   3. score every intent by weighted keywords and pick the best one,
+//   4. answer from live shop data through the same /api calls the pages use.
+// It also remembers the products it last showed, so "add the first one" or "compare them" work.
+(() => {
+  // ---------- knowledge ----------
+  const INTENTS = {
+    greet: ['hi', 'hello', 'hey', 'hii', 'namaste', 'morning', 'evening', 'yo'],
+    thanks: ['thanks', 'thank', 'thx', 'ty'],
+    bye: ['bye', 'goodbye', 'cya'],
+    help: ['help', 'menu', 'options', 'how to use', 'what can you do', 'what do you do'],
+    about: ['who are you', 'are you human', 'are you ai', 'are you a bot', 'your name', 'chatgpt'],
+    add: ['add', 'put', 'buy', 'purchase', 'get me', 'order it', 'want to buy'],
+    cart: ['cart', 'basket', 'my bill', 'my total', 'checkout', 'check out'],
+    track: ['track', 'my order', 'my orders', 'where is', 'status', 'arrive', 'arriving', 'shipped', 'when will', 'order number'],
+    cancel: ['cancel', 'cancellation'],
+    coupon: ['coupon', 'promo', 'code', 'voucher', 'welcome10', 'festive200'],
+    deals: ['deal', 'deals', 'sale', 'offers', 'offer', 'discount', 'discounts', 'bargain'],
+    delivery: ['delivery', 'shipping', 'deliver', 'ship', 'how long', 'prime membership', 'what is prime', 'delivery charge'],
+    payment: ['pay', 'payment', 'upi', 'cod', 'cash on delivery', 'card', 'refund money'],
+    returns: ['return', 'refund', 'replace', 'replacement', 'exchange', 'damaged', 'broken', 'defective'],
+    account: ['sign in', 'signin', 'login', 'log in', 'register', 'sign up', 'signup', 'account', 'password', 'address'],
+    seller: ['seller', 'sell', 'admin', 'seller central', 'restock'],
+    support: ['customer service', 'customer care', 'support', 'complaint', 'complain', 'contact', 'problem', 'issue', 'agent', 'human', 'talk to'],
+    compare: ['compare', 'vs', 'versus', 'difference', 'which is better', 'better'],
+    price: ['price', 'cost', 'how much', 'rate of', 'mrp'],
+    stock: ['stock', 'available', 'availability', 'in stock', 'sold out'],
+    search: ['show', 'find', 'search', 'looking', 'look for', 'want', 'need', 'recommend', 'suggest', 'gift', 'list', 'cheap', 'cheapest', 'best', 'top', 'under', 'below', 'budget', 'products', 'items'],
+  };
+  // words people use for each product, mapped to words in the catalogue
+  const ALIASES = {
+    headphone: 'headphones', headphones: 'headphones', headset: 'headphones', earphones: 'headphones', earphone: 'headphones', boat: 'boat',
+    speaker: 'speaker', alexa: 'echo', echo: 'echo', smart: 'smart', tv: 'tv', firestick: 'fire', stick: 'stick', fire: 'fire', streaming: 'tv',
+    mouse: 'mouse', book: 'books', books: 'books', novel: 'books', habits: 'habits', atomic: 'atomic', psychology: 'psychology', money: 'money',
+    tshirt: 't-shirt', tee: 't-shirt', shirt: 't-shirt', tshirts: 't-shirt', shoe: 'shoes', shoes: 'shoes', sneakers: 'shoes', running: 'running',
+    pan: 'pan', frypan: 'pan', fry: 'fry', frying: 'pan', bottle: 'bottle', water: 'water', flask: 'bottle', yoga: 'yoga', mat: 'mat',
+    ball: 'ball', balls: 'ball', cricket: 'cricket', tennis: 'tennis',
+  };
+  const DEPT_WORDS = {
+    Electronics: ['electronics', 'electronic', 'gadget', 'gadgets', 'tech', 'devices'],
+    Books: ['books', 'book', 'reading', 'novels'],
+    Fashion: ['fashion', 'clothes', 'clothing', 'wear', 'apparel'],
+    'Home & Kitchen': ['home', 'kitchen', 'cooking', 'cookware'],
+    Sports: ['sports', 'sport', 'fitness', 'gym', 'exercise', 'workout'],
+  };
+  const STOP = new Set('a an the i me my we you your is are am be to of for in on at and or with it this that these those please can could would will do does did any some show find get want need looking look give tell about what which whats whats how much many under below less than above over more between from rs inr rupees price cost buy add cart one ones item items product products something thing stuff me some good nice new also only just'.split(' '));
+
+  // ---------- helpers ----------
+  const norm = (s) => String(s).toLowerCase().replace(/₹/g, ' rs ').replace(/t-shirt/g, 'tshirt').replace(/[^a-z0-9.\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  function distance(a, b) { // Levenshtein edit distance
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i];
+      for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  let vocab = null;
+  function vocabulary() {
+    if (vocab) return vocab;
+    const words = new Set([...Object.keys(ALIASES), ...Object.values(DEPT_WORDS).flat(), ...COLOURS.map((c) => c.toLowerCase())]);
+    Object.values(INTENTS).flat().forEach((k) => k.split(' ').forEach((w) => words.add(w)));
+    catalogue.forEach((p) => norm(`${p.name} ${p.brand}`).split(' ').forEach((w) => w.length > 2 && words.add(w)));
+    return (vocab = [...words].filter((w) => w.length > 3));
+  }
+  function correct(tokens) { // fix small typos: "hedphones" -> "headphones", "cupon" -> "coupon"
+    const words = vocabulary();
+    return tokens.map((t) => {
+      if (t.length < 4 || /\d/.test(t) || words.includes(t) || STOP.has(t)) return t;
+      let best = t, bestD = t.length > 6 ? 3 : 2;
+      for (const w of words) { const d = distance(t, w); if (d < bestD) { best = w; bestD = d; } }
+      return best;
+    });
+  }
+  const has = (text, phrase) => (` ${text} `).includes(` ${phrase} `);
+
+  // ---------- understanding ----------
+  function understand(raw) {
+    const text = correct(norm(raw).split(' ')).join(' ');
+    const e = { text };
+    const num = (s) => Number(s.replace(/[,k]/g, '')) * (/k$/.test(s) ? 1000 : 1);
+    const N = '(\\d[\\d,]*(?:\\.\\d+)?k?)';
+    let m;
+    if ((m = text.match(new RegExp(`between (?:rs )?${N} (?:and|to) (?:rs )?${N}`)))) [e.min, e.max] = [num(m[1]), num(m[2])];
+    else {
+      if ((m = text.match(new RegExp(`(?:under|below|less than|within|upto|up to|max|maximum|budget(?: of)?|not more than) (?:rs )?${N}`)))) e.max = num(m[1]);
+      if ((m = text.match(new RegExp(`(?:above|over|more than|min|minimum|at least|starting) (?:rs )?${N}`)))) e.min = num(m[1]);
+    }
+    if ((m = text.match(/\b(4\d{4})\b/))) e.orderId = Number(m[1]);
+    if (/\b(cheapest|lowest|low price|low to high|affordable|cheap)\b/.test(text)) e.sort = 'price_asc';
+    else if (/\b(expensive|costliest|premium|high to low|highest price)\b/.test(text)) e.sort = 'price_desc';
+    else if (/\b(best|top|highest rated|top rated|rating|rated|popular)\b/.test(text)) e.sort = 'rating';
+    else if (/\b(deal|deals|discount|discounts|offer|offers|sale)\b/.test(text)) e.sort = 'discount';
+    for (const [d, words] of Object.entries(DEPT_WORDS)) if (words.some((w) => has(text, w))) e.category = d;
+    e.colour = COLOURS.find((c) => has(text, c.toLowerCase()));
+    if (/\bprime\b/.test(text) && !/what is prime|prime membership/.test(text)) e.prime = true;
+    e.ref = null;
+    if (/\b(first|1st)\b/.test(text)) e.ref = 0; else if (/\b(second|2nd)\b/.test(text)) e.ref = 1; else if (/\b(third|3rd)\b/.test(text)) e.ref = 2;
+    else if (/\b(it|that|this|them|these|those|both)\b/.test(text)) e.ref = 'last';
+    e.allProducts = matchProducts(text);
+    const top = e.allProducts[0]?.score || 0;
+    e.allProducts = e.allProducts.map((s) => ({ ...s.p, _score: s.score }));
+    e.products = e.allProducts.filter((p) => p._score >= Math.max(1, top - 0.5));
+    e.intent = classify(text, e);
+    return e;
+  }
+
+  function matchProducts(text) {
+    const words = text.split(' ').filter((w) => !STOP.has(w) && !/^\d/.test(w));
+    const wanted = words.map((w) => ALIASES[w] || w);
+    if (!wanted.length) return [];
+    const scored = catalogue.map((p) => {
+      const hay = norm(`${p.name} ${p.brand}`).replace(/tshirt/g, 't-shirt').split(' ');
+      let score = 0;
+      for (const w of wanted) if (w.length > 2 && hay.some((h) => h === w || (w.length > 4 && h.startsWith(w)))) score += w === norm(p.brand) ? 0.5 : 1;
+      return { p, score };
+    }).filter((s) => s.score >= 1);
+    return scored.sort((a, b) => b.score - a.score);
+  }
+
+  function classify(text, e) {
+    const score = {};
+    for (const [intent, keys] of Object.entries(INTENTS)) {
+      score[intent] = keys.reduce((s, k) => s + (has(text, k) ? (k.includes(' ') ? 2 : 1) : 0), 0);
+    }
+    // context from entities
+    if (e.products.length) { score.search += 1; score.price += score.price ? 1 : 0; score.add += score.add ? 1 : 0; }
+    if (e.category || e.colour || e.max || e.min) score.search += 1.5;
+    if (e.orderId) score.track += 2;
+    if (score.compare && (e.allProducts.length >= 2 || e.ref === 'last')) score.compare += 3;
+    if (score.deals && (e.products.length || e.category)) { score.search += score.deals; score.deals = 0; }
+    if (score.cancel) score.track = 0;
+    if (score.returns && score.payment) score.payment = 0; // "refund" is about returns, not paying
+    if (score.add && (e.products.length || e.ref !== null)) score.add += 3;
+    const best = Object.entries(score).sort((a, b) => b[1] - a[1])[0];
+    return best[1] > 0 ? best[0] : (e.products.length ? 'search' : 'unknown');
+  }
+
+  // ---------- conversation memory ----------
+  let lastShown = [];
+  let lastFilters = {};
+  const pickRef = (e) => {
+    if (e.ref === null || !lastShown.length) return null;
+    return e.ref === 'last' ? lastShown : [lastShown[e.ref]].filter(Boolean);
+  };
+
+  // ---------- answers (each returns HTML) ----------
+  const link = (hash, text) => `<a href="${hash}" class="bot-link">${text}</a>`;
+  const stars = (p) => (p.rating ? `★ ${p.rating}` : 'New');
+  function cards(list, note = '') {
+    lastShown = list.slice(0, 4);
+    return `${note ? `<p>${note}</p>` : ''}<ul class="bot-cards">${lastShown.map((p) => `<li class="bot-card">
+      <a class="bot-pic" href="#/product/${p.id}" tabindex="-1" aria-hidden="true">${artFor(p)}</a>
+      <div><a href="#/product/${p.id}" class="bot-name">${esc(p.name)}</a>
+        <p class="bot-meta"><b>${money(p.price)}</b> <s>${money(p.mrp)}</s> <span class="bot-off">${off(p)}% off</span></p>
+        <p class="bot-meta">${stars(p)}${p.prime ? ' · Prime' : ''}${p.stock ? '' : ' · <span class="bot-off">Out of stock</span>'}</p></div>
+      ${p.stock ? `<button type="button" class="btn btn-cart bot-add" data-action="add" data-id="${p.id}" aria-label="Add ${esc(p.name)} to cart">${icon('plus')}</button>` : ''}
+    </li>`).join('')}</ul>${list.length > 4 ? `<p class="muted">and ${list.length - 4} more. ${link(`#/?${new URLSearchParams(lastFilters.query || {})}`, 'See all results')}</p>` : ''}`;
+  }
+
+  function search(e) {
+    // follow-ups such as "only prime ones" or "cheaper ones" keep the previous filters
+    const follow = !e.products.length && !e.category && (e.ref === 'last' || /\b(only|cheaper|those|these|same|instead|ones)\b/.test(e.text));
+    const prev = follow ? lastFilters : {};
+    const f = {
+      category: e.category ?? prev.category, colour: e.colour ?? prev.colour,
+      max: e.max ?? (/\bcheaper\b/.test(e.text) && lastShown.length ? Math.min(...lastShown.map((p) => p.price)) - 1 : prev.max),
+      min: e.min ?? prev.min, prime: e.prime ?? prev.prime, sort: e.sort ?? prev.sort,
+    };
+    let list = e.products.length ? e.products : catalogue.slice();
+    if (!e.products.length && !f.category && !f.colour && f.max === undefined && f.min === undefined && !f.prime && !f.sort) return null;
+    list = list.filter((p) => (!f.category || p.category === f.category) && (!f.colour || p.colour === f.colour) &&
+      (f.max === undefined || p.price <= f.max) && (f.min === undefined || p.price >= f.min) && (!f.prime || p.prime));
+    const sorters = { price_asc: (a, b) => a.price - b.price, price_desc: (a, b) => b.price - a.price, rating: (a, b) => b.rating - a.rating, discount: (a, b) => off(b) - off(a) };
+    if (f.sort) list.sort(sorters[f.sort]);
+    const query = Object.fromEntries(Object.entries({ category: f.category, colour: f.colour, max: f.max, min: f.min, prime: f.prime ? 'true' : '', sort: f.sort }).filter(([, v]) => v !== undefined && v !== ''));
+    lastFilters = { ...f, query };
+    const parts = [f.colour, f.category, f.max !== undefined && `under ${money(f.max)}`, f.min !== undefined && `above ${money(f.min)}`, f.prime && 'with Prime delivery'].filter(Boolean);
+    if (!list.length) {
+      lastShown = [];
+      return `<p>I couldn't find anything${parts.length ? ` ${parts.join(', ')}` : ''}. Try a higher budget or another department.</p>`;
+    }
+    const lead = f.sort === 'price_asc' ? 'cheapest first' : f.sort === 'rating' ? 'best rated first' : f.sort === 'discount' ? 'biggest discount first' : f.sort === 'price_desc' ? 'most premium first' : '';
+    return cards(list, `Here ${list.length === 1 ? 'is what I found' : `are ${list.length} matches`}${parts.length ? ` (${parts.join(', ')})` : ''}${lead ? `, ${lead}` : ''}:`);
+  }
+
+  async function addToCart(e) {
+    const list = e.products.length ? e.products : pickRef(e) || [];
+    if (!list.length) return '<p>Which product should I add? For example: "add the yoga mat".</p>';
+    if (list.length > 1 && e.ref !== 'last') return cards(list, 'I found more than one. Tap <b>+</b> on the one you want:');
+    const p = list[0];
+    if (!me) { safeSession.setItem('after-sign-in', location.hash || '#/'); return `<p>Please ${link('#/signin', 'sign in')} first, then ask me again to add <b>${esc(p.name)}</b>.</p>`; }
+    if (!p.stock) return `<p><b>${esc(p.name)}</b> is out of stock right now. ${link('#/?sort=rating', 'See other popular items')}.</p>`;
+    const qty = Math.min(10, Number((e.text.match(/\b(\d{1,2}) (?:x |pieces |pcs |units |of )?/) || [])[1]) || 1);
+    await api('/api/cart', 'POST', { id: p.id, qty });
+    me = await api('/api/me'); chrome();
+    lastShown = [p];
+    return `<p>Added ${qty > 1 ? `${qty} x ` : ''}<b>${esc(p.name)}</b> to your cart. ${link('#/cart', 'Go to cart')}</p>`;
+  }
+
+  async function cart() {
+    if (!me) return `<p>${link('#/signin', 'Sign in')} to see your cart.</p>`;
+    const b = await api('/api/cart');
+    if (!b.lines.length) return `<p>Your cart is empty. Ask me for "deals" or "headphones under 2000" to get started.</p>`;
+    const gap = FREE_DELIVERY - b.subtotal;
+    return `<p>You have ${plural(b.lines.reduce((s, l) => s + l.qty, 0), 'item')} in your cart:</p>
+      <ul class="bot-list">${b.lines.map((l) => `<li>${esc(l.name)} x ${l.qty} <b>${money(l.amount)}</b></li>`).join('')}</ul>
+      <p>Total <b>${money(b.total)}</b>${b.delivery ? ` including ${money(b.delivery)} delivery` : ' with free delivery'}.
+      ${b.delivery && gap > 0 ? ` Add ${money(gap)} more for free delivery.` : ''}</p><p>${link('#/cart', 'Check out')}</p>`;
+  }
+
+  async function orders(e, cancelling = false) {
+    if (!me) return `<p>${link('#/signin', 'Sign in')} and I can check your orders for you.</p>`;
+    const list = await api('/api/orders');
+    if (!list.length) return `<p>You haven't placed any orders yet.</p>`;
+    let pick = e.orderId ? list.filter((o) => o.id === e.orderId) : list.slice(0, cancelling ? 5 : 3);
+    if (e.orderId && !pick.length) return `<p>I can't find order #${e.orderId} in your account. ${link('#/orders', 'See your orders')}</p>`;
+    if (cancelling) {
+      const open = pick.filter((o) => o.status === 'ORDERED');
+      if (!open.length) return `<p>None of these orders can be cancelled: an order can only be cancelled before it ships. For help with a shipped order, ${link('#/help', 'contact customer service')}.</p>`;
+      return `<p>These orders can still be cancelled. Open ${link('#/orders', 'Your Orders')} and press <b>Cancel order</b>:</p><ul class="bot-list">${open.map((o) => `<li>#${o.id}: ${esc(o.bill.lines[0].name)}${o.bill.lines.length > 1 ? ` + ${o.bill.lines.length - 1} more` : ''}</li>`).join('')}</ul><p class="muted">UPI orders are refunded automatically when cancelled.</p>`;
+    }
+    return `<ul class="bot-list">${pick.map((o) => `<li><b>#${o.id}</b> ${esc(o.bill.lines[0].name)}${o.bill.lines.length > 1 ? ` + ${o.bill.lines.length - 1} more` : ''}: ${label(o.status)}${['CANCELLED', 'DELIVERED'].includes(o.status) ? '' : `, arriving by ${day(o.expectedDelivery)}`}</li>`).join('')}</ul><p>${link('#/orders', 'Open Your Orders')} for the full tracker.</p>`;
+  }
+
+  function compare(e) {
+    const list = (e.allProducts.length >= 2 ? e.allProducts : pickRef(e) || []).slice(0, 2);
+    if (list.length < 2) return '<p>Tell me two products to compare, for example "compare Echo Dot and Fire TV Stick".</p>';
+    const [a, b] = list;
+    lastShown = list;
+    const row = (t, f) => `<tr><th scope="row">${t}</th><td>${f(a)}</td><td>${f(b)}</td></tr>`;
+    const cheaper = a.price === b.price ? 'Both cost the same.' : `${esc((a.price < b.price ? a : b).name)} is ${money(Math.abs(a.price - b.price))} cheaper.`;
+    const better = a.rating === b.rating ? '' : ` ${esc((a.rating > b.rating ? a : b).name)} is rated higher.`;
+    return `<table class="bot-table"><tr><th></th><th>${esc(a.name)}</th><th>${esc(b.name)}</th></tr>
+      ${row('Price', (p) => money(p.price))}${row('Off', (p) => `${off(p)}%`)}${row('Rating', stars)}${row('Prime', (p) => (p.prime ? 'Yes' : 'No'))}${row('In stock', (p) => (p.stock ? 'Yes' : 'No'))}</table>
+      <p>${cheaper}${better}</p>`;
+  }
+
+  const FIXED = {
+    greet: () => `<p>Hello${me ? ` ${esc(me.name.split(' ')[0])}` : ''}! I can find products, compare them, add them to your cart and track your orders. What are you looking for?</p>`,
+    thanks: () => '<p>You\'re welcome! Anything else I can help with?</p>',
+    bye: () => '<p>Bye! Happy shopping.</p>',
+    help: () => `<p>Try asking me:</p><ul class="bot-list"><li>"headphones under 2000"</li><li>"best rated books"</li><li>"compare Echo Dot and Fire TV Stick"</li><li>"add the yoga mat to my cart"</li><li>"where is my order?"</li><li>"what coupons are there?"</li></ul>`,
+    about: () => '<p>I\'m the ShopKart Assistant, built into this site. I understand shopping questions using language rules and the live shop data on this page. I\'m not a general AI like ChatGPT, so I stick to shopping on ShopKart.</p>',
+    coupon: () => `<p>Two coupons work at checkout:</p><ul class="bot-list"><li><b>WELCOME10</b>: 10% off, up to Rs.200</li><li><b>FESTIVE200</b>: Rs.200 off orders of Rs.1,000 or more</li></ul><p>Enter one on the ${link('#/cart', 'cart page')}. Only one coupon per order.</p>`,
+    deals: () => { lastFilters = {}; return search({ products: [], sort: 'discount', text: '' }); },
+    delivery: () => `<p>Delivery is <b>free on orders of ${money(FREE_DELIVERY)} or more</b>; below that it costs Rs.40. Prime members always get free delivery in <b>1 day</b>; everyone else gets it in about 4 days. You can see the expected date on every order.</p>`,
+    payment: () => '<p>You can pay by <b>UPI</b> (paid at once and refunded automatically if you cancel) or <b>Cash on Delivery</b> for orders up to Rs.50,000. Card payments are not taken. Payments in this demo are simulated.</p>',
+    returns: () => `<p>Returns and replacements aren't handled automatically yet. Raise a request on the ${link('#/help', 'Customer service')} page and pick the order; the seller will reply there. Orders that haven't shipped can simply be cancelled for a full refund.</p>`,
+    account: () => (me ? `<p>You're signed in as <b>${esc(me.name)}</b>. Manage addresses, payment and Prime on ${link('#/account', 'Your Account')}.</p>`
+      : `<p>${link('#/signin', 'Sign in or create an account')} with your name, mobile and email. Passwords need 8+ characters with letters and numbers; after 5 wrong tries the account locks for a minute.</p>`),
+    seller: () => (me?.role === 'ADMIN' ? `<p>Open ${link('#/seller', 'Seller Central')} to add or restock products, move orders along and reply to customers.</p>`
+      : '<p>Seller Central is only for the store\'s seller account. Customers can shop, track orders and contact customer service.</p>'),
+    support: () => `<p>You can raise a request on the ${link('#/help', 'Customer service')} page, linked to an order if you like. The seller replies there and you'll see the status change to Resolved.</p>`,
+  };
+
+  async function reply(raw) {
+    if (!catalogue.length) await loadCatalogue();
+    const e = understand(raw);
+    switch (e.intent) {
+      case 'add': return addToCart(e);
+      case 'cart': return cart();
+      case 'track': return orders(e);
+      case 'cancel': return orders(e, true);
+      case 'compare': return compare(e);
+      case 'price':
+      case 'stock': {
+        const list = e.products.length ? e.products : pickRef(e) || [];
+        if (!list.length) return '<p>Which product? For example: "price of the Fire TV Stick".</p>';
+        return cards(list, list.length === 1 ? `<b>${esc(list[0].name)}</b> costs ${money(list[0].price)} (M.R.P. ${money(list[0].mrp)}) and is ${list[0].stock ? `in stock (${list[0].stock} left)` : 'out of stock'}.` : 'Here are the prices:');
+      }
+      case 'search': return search(e) || FIXED.help();
+      case 'unknown': {
+        const found = search(e);
+        if (found) return found;
+        return `<p>Sorry, I didn't understand that. I can help with products, prices, your cart, orders, coupons, delivery and payments.</p>${FIXED.help()}`;
+      }
+      default: return FIXED[e.intent]();
+    }
+  }
+
+  // ---------- chat window ----------
+  const CHIPS = ['Today\'s deals', 'Headphones under 2000', 'Best rated books', 'Track my order', 'Coupons'];
+  const root = document.createElement('div');
+  root.className = 'bot';
+  root.innerHTML = `
+    <button type="button" class="bot-launch" aria-expanded="false" aria-controls="bot-panel">${icon('bot')}<span>Ask ShopKart</span></button>
+    <section class="bot-panel" id="bot-panel" role="dialog" aria-label="ShopKart Assistant" hidden>
+      <header class="bot-head"><span class="bot-avatar">${icon('bot')}</span><div><b>ShopKart Assistant</b><span>Finds products, compares, tracks orders</span></div>
+        <button type="button" class="btn btn-round bot-close" aria-label="Close assistant">${icon('x')}</button></header>
+      <div class="bot-log" role="log" aria-live="polite"></div>
+      <div class="bot-chips">${CHIPS.map((c) => `<button type="button" class="bot-chip">${esc(c)}</button>`).join('')}</div>
+      <form class="bot-form"><input name="q" autocomplete="off" placeholder="Ask about products, orders, coupons..." aria-label="Message the assistant" maxlength="200">
+        <button class="btn btn-primary bot-send" aria-label="Send">${icon('send')}</button></form>
+    </section>`;
+  document.body.append(root);
+  const panel = root.querySelector('.bot-panel');
+  const launch = root.querySelector('.bot-launch');
+  const log = root.querySelector('.bot-log');
+  const input = root.querySelector('input');
+
+  function bubble(html, who) {
+    const el = document.createElement('div');
+    el.className = `bot-msg bot-${who}`;
+    el.innerHTML = html;
+    log.append(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+  let busy = false;
+  async function ask(text) {
+    text = text.trim();
+    if (!text || busy) return;
+    busy = true;
+    bubble(esc(text), 'user');
+    const typing = bubble('<span class="bot-dots"><i></i><i></i><i></i></span>', 'them');
+    try {
+      const [html] = await Promise.all([reply(text), new Promise((r) => setTimeout(r, 350))]);
+      typing.innerHTML = html;
+    } catch (err) {
+      typing.innerHTML = `<p>${esc(err.message)}</p>`;
+    } finally {
+      busy = false;
+      log.scrollTop = log.scrollHeight;
+    }
+  }
+  function open(on) {
+    if (on) loadCatalogue().then(() => { vocab = null; }).catch(() => {});
+    panel.hidden = !on;
+    launch.setAttribute('aria-expanded', String(on));
+    root.classList.toggle('bot-open', on);
+    if (on) {
+      if (!log.children.length) bubble(FIXED.greet(), 'them');
+      input.focus();
+    } else launch.focus();
+  }
+  launch.addEventListener('click', () => open(panel.hidden));
+  root.querySelector('.bot-close').addEventListener('click', () => open(false));
+  root.querySelector('.bot-chips').addEventListener('click', (ev) => { const c = ev.target.closest('.bot-chip'); if (c) ask(c.textContent); });
+  root.querySelector('.bot-form').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
+    const text = input.value;
+    input.value = '';
+    ask(text);
+  });
+  // links inside answers navigate the shop; on phones the panel closes so the page is visible
+  log.addEventListener('click', (ev) => { if (ev.target.closest('a[href^="#/"]') && !matchMedia('(min-width: 720px)').matches) open(false); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !panel.hidden && panel.contains(document.activeElement)) open(false); });
+
+  window.shopAssistant = { understand, reply }; // used by the tests
+})();
 
   </script>
 </body>
