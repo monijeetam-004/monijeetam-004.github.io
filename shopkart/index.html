@@ -500,6 +500,52 @@ body.no-scroll { overflow: hidden; }
 .bot-reply { display: inline-block; margin-top: 3px; padding: 4px 8px; border-radius: 8px; background: var(--peacock-wash); color: var(--ink); }
 .bot-tickets li { margin-bottom: 6px; }
 
+/* ---------- ShopKart Pay (payment window) ---------- */
+.badge-succeeded { background: #d9efe1; color: #1d6237; }
+.badge-failed, .badge-expired { background: var(--chilli-wash); color: var(--chilli); }
+.badge-refunded, .badge-created, .badge-requires-otp, .badge-pending-approval { background: #e0e9f7; color: #24467f; }
+.paygw { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; }
+.paygw-scrim { position: absolute; inset: 0; background: rgba(10, 20, 26, .62); animation: fade .2s ease-out; }
+.paygw-panel { position: relative; width: min(440px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; background: var(--surface); border-radius: 18px; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); animation: bot-in .22s ease-out; }
+.paygw-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: var(--ink); color: #fff; }
+.paygw-brand { display: flex; align-items: center; gap: 10px; }
+.paygw-brand > .icon { width: 30px; height: 30px; color: var(--marigold); }
+.paygw-brand b { display: block; font-family: var(--display); font-size: 1.1rem; }
+.paygw-test { display: inline-block; margin-top: 2px; padding: 1px 7px; border-radius: 5px; background: var(--marigold); color: var(--ink); font-size: .68rem; font-weight: 750; letter-spacing: .04em; }
+.paygw-x { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; }
+.paygw-amount { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 18px; background: var(--mist); border-bottom: 1px solid var(--line); }
+.paygw-amount span { color: var(--muted); }
+.paygw-amount strong { font-family: var(--display); font-size: 1.6rem; }
+.paygw-body { padding: 16px 18px 18px; min-height: 240px; }
+.paygw-foot { display: flex; gap: 8px; align-items: center; padding: 10px 18px 14px; font-size: .78rem; color: var(--muted); border-top: 1px solid var(--line); }
+.paygw-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 4px; margin-bottom: 14px; border-radius: 12px; background: var(--mist); }
+.paygw-tab { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 6px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: 600 .88rem var(--body); cursor: pointer; }
+.paygw-tab[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(10, 22, 28, .12); }
+.paygw-form { display: grid; gap: 10px; }
+.paygw-form .field { margin: 0; }
+.paygw-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.paygw-cardbrand { float: right; color: var(--peacock); }
+.paygw-banks { display: grid; gap: 6px; }
+.paygw-banks .choice { padding: 9px 12px; }
+.paygw-hint { margin: 0; font-size: .8rem; color: var(--muted); line-height: 1.7; }
+.paygw-fill { border: 1px dashed var(--peacock); background: var(--peacock-wash); color: var(--peacock-dark); border-radius: 6px; padding: 1px 6px; font: 600 .78rem ui-monospace, SFMono-Regular, Menlo, monospace; cursor: pointer; }
+.paygw-err { margin: 0; padding: 8px 10px; border-radius: 8px; background: var(--chilli-wash); color: var(--chilli); font-weight: 600; font-size: .88rem; }
+.paygw-step { text-align: center; display: grid; gap: 8px; justify-items: center; }
+.paygw-step > .icon { width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: var(--peacock-wash); color: var(--peacock); box-sizing: content-box; }
+.paygw-step h3 { margin: 4px 0 0; font-size: 1.2rem; }
+.paygw-step p { margin: 0; }
+.paygw-step .paygw-form { width: 100%; text-align: left; }
+.paygw-good > .icon { background: #d9efe1; color: #1d6237; }
+.paygw-bad > .icon { background: var(--chilli-wash); color: var(--chilli); }
+.paygw-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.paygw-timer b { font-variant-numeric: tabular-nums; }
+.paygw-wait, .paygw-wait-line { display: flex; gap: 10px; align-items: center; justify-content: center; color: var(--muted); }
+.paygw-wait { min-height: 200px; flex-direction: column; }
+.paygw-spin { width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--peacock); animation: spin .8s linear infinite; }
+.paygw-wait-line .paygw-spin { width: 16px; height: 16px; border-width: 2px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .paygw-spin { animation-duration: 2.4s; } .paygw-panel { animation: none; } }
+
 .runs-here { display: block; margin-top: 6px; }
 .runs-here button { background: none; border: 0; color: #f5c56b; text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
   </style>
@@ -527,6 +573,9 @@ body.no-scroll { overflow: hidden; }
 // Icons from Lucide (https://lucide.dev), ISC licence: see vendor/LICENSE-lucide.txt.
 // Bundled here (not loaded from a CDN) because the site only allows its own files.
 const ICONS = {
+ "credit-card": "<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" /> <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" />",
+ "landmark": "<line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" /> <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" /> <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" /> <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" /> <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" /> <polygon points=\"12 2 20 7 4 7\" />",
+ "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" />",
  "bot": "<path d=\"M12 8V4H8\" /> <rect width=\"16\" height=\"12\" x=\"4\" y=\"8\" rx=\"2\" /> <path d=\"M2 14h2\" /> <path d=\"M20 14h2\" /> <path d=\"M15 13v2\" /> <path d=\"M9 13v2\" />",
  "send": "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /> <path d=\"m21.854 2.147-10.94 10.939\" />",
  "speaker": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" /> <path d=\"M12 6h.01\" /> <circle cx=\"12\" cy=\"14\" r=\"4\" /> <path d=\"M12 14h.01\" />",
@@ -902,6 +951,17 @@ const SEED = [
 ];
 
 const round2 = (n) => Math.round(n * 100) / 100;
+const BANKS = ['State Bank of India', 'HDFC Bank', 'ICICI Bank', 'Axis Bank', 'Kotak Mahindra Bank'];
+const luhn = (digits) => { // card number checksum
+  let sum = 0;
+  for (let i = 0; i < digits.length; i++) {
+    let d = Number(digits[digits.length - 1 - i]);
+    if (i % 2) { d *= 2; if (d > 9) d -= 9; }
+    sum += d;
+  }
+  return sum % 10 === 0;
+};
+const cardBrand = (n) => (/^4/.test(n) ? 'Visa' : /^(5[1-5]|2[2-7])/.test(n) ? 'Mastercard' : /^3[47]/.test(n) ? 'Amex' : /^(60|65|81|82|508)/.test(n) ? 'RuPay' : 'Card');
 const text = (value, label, max = 100) => {
   const s = typeof value === 'string' ? value.trim() : '';
   if (!s || s.length > max) throw new AppError(`${label} is required (up to ${max} characters)`);
@@ -921,10 +981,12 @@ class Store {
     if (data) this.data = data;
     else if (file && fs.existsSync(file)) this.data = JSON.parse(fs.readFileSync(file, 'utf8'));
     else this.seed();
+    this.data.payments ??= []; // added with ShopKart Pay; older data files have none
+    this.data.seq.payment ??= 1;
   }
 
   seed() {
-    this.data = { users: {}, orders: [], tickets: [], products: [], seq: { product: 1, order: 40001, ticket: 1, address: 1 } };
+    this.data = { users: {}, orders: [], tickets: [], products: [], payments: [], seq: { product: 1, order: 40001, ticket: 1, address: 1, payment: 1 } };
     for (const [name, category, brand, colour, price, mrp, rating, stock, prime] of SEED) {
       this.data.products.push({ id: this.data.seq.product++, name, category, brand, colour, price, mrp, rating, stock, prime });
     }
@@ -943,7 +1005,7 @@ class Store {
     const salt = crypto.randomBytes(16).toString('hex');
     this.data.users[email] = {
       name, mobile, email, role, salt, hash: hashPassword(password, salt),
-      prime: false, addresses: [], payment: { mode: 'COD' }, cart: [], wishlist: [],
+      prime: false, addresses: [], payment: { mode: 'ONLINE' }, cart: [], wishlist: [],
     };
     return this.data.users[email];
   }
@@ -994,6 +1056,7 @@ class Store {
     const mine = (x) => x.email === email;
     this.data.orders.filter(mine).forEach((o) => Object.assign(o, { email: null, address: null, payment: { mode: o.payment.mode } }));
     this.data.tickets = this.data.tickets.filter((t) => !mine(t));
+    this.data.payments.filter(mine).forEach((x) => { x.email = null; });
     delete this.data.users[email];
     this.save();
   }
@@ -1031,6 +1094,7 @@ class Store {
   _payment(p = {}) {
     if (p.cardNumber || p.card) throw new AppError('Card details are never accepted');
     if (p.mode === 'COD') return { mode: 'COD' };
+    if (p.mode === 'ONLINE') return { mode: 'ONLINE', paymentId: p.paymentId ? String(p.paymentId) : undefined };
     if (p.mode === 'UPI') return { mode: 'UPI', upi: match(p.upi, /^[\w.-]{2,}@[A-Za-z]{2,}$/, 'Enter a valid UPI ID, e.g. name@bank') };
     throw new AppError('Choose UPI or Cash on Delivery');
   }
@@ -1136,22 +1200,34 @@ class Store {
     if (!u.cart.length) throw new AppError('Your cart is empty');
     const address = u.addresses.find((a) => a.id === Number(addressId));
     if (!address) throw new AppError('Choose a delivery address');
-    const pay = this._payment(payment);
+    let pay = this._payment(payment);
     const bill = this.bill(email, coupon);
     if (pay.mode === 'COD' && bill.total > 50000) throw new AppError('Cash on Delivery is allowed up to Rs.50,000');
     for (const l of u.cart) { // check every line first
       const p = this.product(l.id);
       if (l.qty > p.stock) throw new AppError(`Only ${p.stock} of "${p.name}" left in stock`, 409);
     }
+    let gateway = null;
+    if (pay.mode === 'ONLINE') { // the order is only placed for a payment ShopKart Pay has approved for this exact amount
+      gateway = this._ownPayment(email, pay.paymentId);
+      if (gateway.status !== 'SUCCEEDED' || gateway.orderId) throw new AppError('This payment is not complete. Please pay again.', 402);
+      if (gateway.amount !== bill.total) {
+        gateway.status = 'REFUNDED';
+        this.save();
+        throw new AppError('Your cart changed after paying, so the payment was refunded. Please pay again.', 409);
+      }
+      pay = { mode: 'ONLINE', paymentId: gateway.id, method: gateway.label, txn: gateway.txn };
+    }
     u.cart.forEach((l) => { this.product(l.id).stock -= l.qty; }); // only then commit
     const at = this.now();
     const order = {
       id: this.data.seq.order++, email, status: 'ORDERED', bill, address: { ...address }, payment: pay,
-      paymentStatus: pay.mode === 'UPI' ? 'PAID (simulated)' : 'PAY ON DELIVERY',
+      paymentStatus: pay.mode === 'ONLINE' ? `PAID: ${gateway.label}` : pay.mode === 'UPI' ? 'PAID (simulated)' : 'PAY ON DELIVERY',
       history: [{ status: 'ORDERED', at }],
       expectedDelivery: at + (u.prime ? 1 : 4) * 86400000,
     };
     this.data.orders.push(order);
+    if (gateway) gateway.orderId = order.id;
     u.cart = [];
     this.save();
     return order;
@@ -1178,6 +1254,11 @@ class Store {
     o.status = 'CANCELLED';
     o.history.push({ status: 'CANCELLED', at: this.now() });
     if (o.payment.mode === 'UPI') o.paymentStatus = 'REFUND INITIATED (simulated)';
+    if (o.payment.mode === 'ONLINE') {
+      const g = this.data.payments.find((x) => x.id === o.payment.paymentId);
+      if (g) Object.assign(g, { status: 'REFUNDED', refundedAt: this.now() });
+      o.paymentStatus = `REFUNDED to ${o.payment.method}`;
+    }
     this.save();
     return o;
   }
@@ -1205,6 +1286,124 @@ class Store {
     return this.data.tickets.filter((t) => t.email === email);
   }
 
+  // ---- ShopKart Pay: a simulated payment gateway (test mode, no real money) ----
+  // Works like a real gateway: the shop creates a payment for the cart total, the customer pays on the
+  // gateway's own screen, and the order is placed only after the gateway reports success. Card numbers are
+  // checked and then thrown away: only the brand and last four digits are kept.
+  createPayment(email, { addressId, coupon } = {}) {
+    const u = this.user(email);
+    if (!u.cart.length) throw new AppError('Your cart is empty');
+    if (!u.addresses.some((a) => a.id === Number(addressId))) throw new AppError('Choose a delivery address');
+    const bill = this.bill(email, coupon);
+    for (const l of u.cart) {
+      const p = this.product(l.id);
+      if (l.qty > p.stock) throw new AppError(`Only ${p.stock} of "${p.name}" left in stock`, 409);
+    }
+    const n = this.data.seq.payment++;
+    const payment = { id: `pay_${String(n).padStart(6, '0')}`, email, amount: bill.total, currency: 'INR', status: 'CREATED',
+      method: null, label: '', txn: '', otpTries: 0, createdAt: this.now(), expiresAt: this.now() + 15 * 60000, orderId: null };
+    this.data.payments.push(payment);
+    this.save();
+    return this._paymentView(payment);
+  }
+
+  _ownPayment(email, id) {
+    const p = this.data.payments.find((x) => x.id === String(id) && x.email === email);
+    if (!p) throw new AppError('Payment not found', 404);
+    return p;
+  }
+
+  _paymentView(p) {
+    const { id, amount, currency, status, method, label, txn, expiresAt, failure, orderId } = p;
+    return { id, amount, currency, status, method, label, txn, expiresAt, failure, orderId, merchant: 'ShopKart', testMode: true };
+  }
+
+  _open(email, id) {
+    const p = this._ownPayment(email, id);
+    if (p.status === 'SUCCEEDED' || p.status === 'REFUNDED') throw new AppError('This payment is already finished');
+    if (this.now() > p.expiresAt) { p.status = 'EXPIRED'; this.save(); throw new AppError('This payment session expired. Please start again.', 410); }
+    return p;
+  }
+
+  _fail(p, reason) {
+    Object.assign(p, { status: 'FAILED', failure: reason });
+    this.save();
+    return this._paymentView(p);
+  }
+
+  _succeed(p) {
+    Object.assign(p, { status: 'SUCCEEDED', failure: undefined, txn: `TXN${String(this.now()).slice(-8)}${String(this.data.payments.indexOf(p) + 1).padStart(3, '0')}`, paidAt: this.now() });
+    this.save();
+    return this._paymentView(p);
+  }
+
+  // Test details: card 4111 1111 1111 1111 succeeds (OTP 123456), 4000 0000 0000 0002 is declined,
+  // 4000 0000 0000 9995 has insufficient funds; UPI ID success@upi succeeds, fail@upi is declined.
+  payWith(email, id, body = {}) {
+    const p = this._open(email, id);
+    Object.assign(p, { failure: undefined, otpTries: 0 });
+    if (body.method === 'card') {
+      const number = String(body.number || '').replace(/[\s-]/g, '');
+      if (!/^\d{13,19}$/.test(number) || !luhn(number)) throw new AppError('Enter a valid card number');
+      const [mm, yy] = String(body.expiry || '').split('/').map((x) => Number(x));
+      if (!(mm >= 1 && mm <= 12 && yy >= 0 && yy <= 99)) throw new AppError('Enter the expiry date as MM/YY');
+      const now = new Date(this.now());
+      if (2000 + yy < now.getFullYear() || (2000 + yy === now.getFullYear() && mm < now.getMonth() + 1)) throw new AppError('This card has expired');
+      const brand = cardBrand(number);
+      if (!new RegExp(`^\\d{${brand === 'Amex' ? 4 : 3}}$`).test(String(body.cvv || ''))) throw new AppError(`Enter the ${brand === 'Amex' ? 4 : 3}-digit CVV`);
+      text(body.name, 'Name on card', 60);
+      Object.assign(p, { method: 'card', label: `${brand} card ending ${number.slice(-4)}` });
+      if (number === '4000000000000002') return this._fail(p, 'Your bank declined this card');
+      if (number === '4000000000009995') return this._fail(p, 'Insufficient funds');
+      p.status = 'REQUIRES_OTP';
+      this.save();
+      return this._paymentView(p);
+    }
+    if (body.method === 'upi') {
+      const vpa = match(String(body.upi || '').trim().toLowerCase(), /^[\w.-]{2,}@[a-z]{2,}$/, 'Enter a valid UPI ID, e.g. name@bank');
+      Object.assign(p, { method: 'upi', label: `UPI ${vpa}`, status: 'PENDING_APPROVAL' });
+      this.save();
+      return this._paymentView(p);
+    }
+    if (body.method === 'netbanking') {
+      if (!BANKS.includes(body.bank)) throw new AppError('Choose your bank');
+      Object.assign(p, { method: 'netbanking', label: `Net banking, ${body.bank}`, status: 'PENDING_APPROVAL' });
+      this.save();
+      return this._paymentView(p);
+    }
+    throw new AppError('Choose a payment method');
+  }
+
+  verifyOtp(email, id, otp) {
+    const p = this._open(email, id);
+    if (p.status !== 'REQUIRES_OTP') throw new AppError('No OTP is needed for this payment');
+    if (String(otp || '').trim() === '123456') return this._succeed(p);
+    p.otpTries += 1;
+    if (p.otpTries >= 3) return this._fail(p, 'Too many wrong OTPs');
+    this.save();
+    throw new AppError(`Incorrect OTP. ${3 - p.otpTries} ${3 - p.otpTries === 1 ? 'try' : 'tries'} left`);
+  }
+
+  // The customer approves (or declines) in their UPI app or on the bank's page.
+  approve(email, id, approved) {
+    const p = this._open(email, id);
+    if (p.status !== 'PENDING_APPROVAL') throw new AppError('Nothing is waiting for approval');
+    if (!approved) return this._fail(p, p.method === 'upi' ? 'You declined the request in your UPI app' : 'You cancelled on the bank page');
+    if (p.method === 'upi' && /^fail@/.test(p.label.replace('UPI ', ''))) return this._fail(p, 'Payment declined by the UPI app');
+    return this._succeed(p);
+  }
+
+  payment(email, id) {
+    return this._paymentView(this._ownPayment(email, id));
+  }
+
+  // The customer closed the payment window before finishing.
+  abandonPayment(email, id) {
+    const p = this._ownPayment(email, id);
+    if (!['SUCCEEDED', 'REFUNDED'].includes(p.status)) { p.status = 'CANCELLED'; this.save(); }
+    return this._paymentView(p);
+  }
+
   // ---- seller central ----
   _admin(email) {
     if (this.user(email).role !== 'ADMIN') throw new AppError('Seller access only', 403);
@@ -1212,7 +1411,8 @@ class Store {
 
   sellerView(email) {
     this._admin(email);
-    return { products: this.data.products, orders: this.data.orders.filter((o) => o.email), tickets: this.data.tickets };
+    return { products: this.data.products, orders: this.data.orders.filter((o) => o.email), tickets: this.data.tickets,
+      payments: this.data.payments.slice().reverse().map((p) => this._paymentView(p)) };
   }
 
   addProduct(email, body) {
@@ -1271,7 +1471,7 @@ class Store {
   }
 }
 
-module.exports = { Store, AppError, DEPARTMENTS, STAGES };
+module.exports = { Store, AppError, DEPARTMENTS, STAGES, BANKS };
 
 });
 
@@ -1323,6 +1523,12 @@ function createHandler(store, sessions = new Map()) {
     ['GET', /^\/api\/wishlist$/, ({ email }) => store.wishlist(email)],
     ['PUT', /^\/api\/wishlist\/(\d+)$/, ({ email, args, body }) => store.wish(email, args[0], body.on === true, body.keepInCart === true)],
     ['POST', /^\/api\/checkout$/, ({ email, body }) => store.checkout(email, body)],
+    ['POST', /^\/api\/payments$/, ({ email, body }) => store.createPayment(email, body)],
+    ['GET', /^\/api\/payments\/(pay_\d+)$/, ({ email, args }) => store.payment(email, args[0])],
+    ['POST', /^\/api\/payments\/(pay_\d+)\/pay$/, ({ email, args, body }) => store.payWith(email, args[0], body)],
+    ['POST', /^\/api\/payments\/(pay_\d+)\/otp$/, ({ email, args, body }) => store.verifyOtp(email, args[0], body.otp)],
+    ['POST', /^\/api\/payments\/(pay_\d+)\/cancel$/, ({ email, args }) => store.abandonPayment(email, args[0])],
+    ['POST', /^\/api\/payments\/(pay_\d+)\/approve$/, ({ email, args, body }) => store.approve(email, args[0], body.approved === true)],
     ['GET', /^\/api\/orders$/, ({ email }) => store.orders(email)],
     ['POST', /^\/api\/orders\/(\d+)\/cancel$/, ({ email, args }) => store.cancel(email, args[0])],
     ['POST', /^\/api\/orders\/(\d+)\/again$/, ({ email, args }) => store.buyAgain(email, args[0])],
@@ -1481,6 +1687,7 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const status = (s) => `<span class="badge badge-${slug(s)}">${label(s)}</span>`;
 const PAY_TEXT = { 'PAY ON DELIVERY': 'Cash on Delivery, pay when it arrives', 'PAID ON DELIVERY (simulated)': 'Paid on delivery (simulated)',
   'PAID (simulated)': 'Paid by UPI (simulated)', 'REFUND INITIATED (simulated)': 'UPI refund started (simulated)' };
+const payText = (s) => PAY_TEXT[s] || String(s).replace(/^PAID: /, 'Paid with ').replace(/^REFUNDED to /, 'Refunded to ');
 // Pictures for cart and order lines, which carry only an id and a name.
 const pic = (line) => artFor(catalogue.find((p) => p.id === line.id) || line);
 const saved = {
@@ -1766,7 +1973,7 @@ const pages = {
       const steps = o.status === 'CANCELLED' ? o.history.map((h) => h.status) : STAGES;
       return `<article class="panel order${o.id === placed ? ' just-placed' : ''}" id="order-${o.id}">
         <header class="order-head"><div><h2>Order #${o.id}</h2><p class="muted">Placed ${date(o.history[0].at)}</p></div>
-          ${status(o.status)}<p class="order-total">${money(o.bill.total)}<span class="muted">${esc(PAY_TEXT[o.paymentStatus] || o.paymentStatus)}</span></p></header>
+          ${status(o.status)}<p class="order-total">${money(o.bill.total)}<span class="muted">${esc(payText(o.paymentStatus))}</span></p></header>
         <ul class="order-items">${o.bill.lines.map((l) => `<li><a class="line-tile small" href="#/product/${l.id}" aria-label="${esc(l.name)}">${pic(l)}</a>${esc(l.name)} <span class="muted">x ${l.qty}</span></li>`).join('')}</ul>
         <ol class="tracker${o.status === 'CANCELLED' ? ' cancelled' : ''}">${steps.map((s) => {
           const h = o.history.find((x) => x.status === s);
@@ -1795,7 +2002,7 @@ const pages = {
   },
 
   async seller() {
-    const { products, orders, tickets } = await api('/api/seller');
+    const { products, orders, tickets, payments = [] } = await api('/api/seller');
     const next = (s) => STAGES[STAGES.indexOf(s) + 1];
     const open = tickets.filter((t) => t.status === 'OPEN').length;
     const active = orders.filter((o) => !['DELIVERED', 'CANCELLED'].includes(o.status)).length;
@@ -1805,6 +2012,9 @@ const pages = {
       <section class="panel"><h2>Orders</h2>${orders.length ? `<div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th><span class="sr">Action</span></th></tr></thead><tbody>
         ${orders.slice().reverse().map((o) => `<tr><td>#${o.id}</td><td>${esc(o.address.name)}, ${esc(o.address.city)}</td><td>${money(o.bill.total)}</td><td>${status(o.status)}</td>
         <td>${['DELIVERED', 'CANCELLED'].includes(o.status) ? '' : button('advance', o.id, `Mark ${label(next(o.status)).toLowerCase()}`, 'btn-primary btn-small')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">No orders yet.</p>'}</section>
+      <section class="panel"><h2>Payments <span class="muted">ShopKart Pay, test mode</span></h2>${payments.length ? `<div class="table-wrap"><table><thead><tr><th>Payment</th><th>Order</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead><tbody>
+        ${payments.slice(0, 20).map((p) => `<tr><td>${esc(p.id)}${p.txn ? `<br><small class="muted">${esc(p.txn)}</small>` : ''}</td><td>${p.orderId ? `#${p.orderId}` : '<span class="muted">none</span>'}</td><td>${money(p.amount)}</td>
+          <td>${esc(p.label || 'not chosen')}</td><td>${status(p.status)}${p.failure ? `<br><small class="muted">${esc(p.failure)}</small>` : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">No online payments yet.</p>'}</section>
       <section class="panel"><h2>Customer requests</h2>${tickets.slice().reverse().map((t) => `<form class="ticket" data-form="reply" data-id="${t.id}">
         <p><b>#${t.id} ${esc(t.subject)}</b> ${status(t.status)}${t.orderId ? ` <span class="muted">Order #${t.orderId}</span>` : ''}</p><p>${esc(t.message)}</p>
         ${t.reply ? `<p class="reply"><b>Your reply:</b> ${esc(t.reply)}</p>` : `<div class="inline">${field('reply', 'Reply', 'required maxlength="1000"')}<button class="btn btn-primary">Send reply</button></div>`}</form>`).join('') || '<p class="muted">No requests.</p>'}</section>
@@ -1831,9 +2041,8 @@ const addressFields = () => `<div class="address-fields">${field('name', 'Full n
   ${field('city', 'City', 'required autocomplete="address-level2"')}${field('pin', 'PIN code', 'required inputmode="numeric" pattern="[1-9][0-9]{5}" title="6 digits" autocomplete="postal-code"')}</div>`;
 const addressForm = () => `<form data-form="address">${addressFields()}<button class="btn btn-primary">Save address</button></form>`;
 const paymentPicker = (pay) => `<div class="pay">
-  <label class="choice"><input type="radio" name="mode" value="COD" ${pay.mode !== 'UPI' ? 'checked' : ''}><span>${icon('banknote')}<b>Cash on Delivery</b><br><span class="muted">Up to Rs.50,000</span></span></label>
-  <label class="choice"><input type="radio" name="mode" value="UPI" ${pay.mode === 'UPI' ? 'checked' : ''}><span>${icon('smartphone')}<b>UPI</b><br><span class="muted">Simulated payment</span></span></label>
-  <label class="field upi-field"><span>UPI ID (made-up)</span><input name="upi" value="${esc(pay.upi)}" placeholder="name@bank" autocomplete="off"></label></div>`;
+  <label class="choice"><input type="radio" name="mode" value="ONLINE" ${pay.mode !== 'COD' ? 'checked' : ''}><span>${icon('shield-check')}<b>Pay now with ShopKart Pay</b><br><span class="muted">UPI, debit or credit card, net banking (test mode)</span></span></label>
+  <label class="choice"><input type="radio" name="mode" value="COD" ${pay.mode === 'COD' ? 'checked' : ''}><span>${icon('banknote')}<b>Cash on Delivery</b><br><span class="muted">Up to Rs.50,000</span></span></label></div>`;
 
 // ---------- slide-out cart ----------
 const drawer = document.createElement('div');
@@ -2036,7 +2245,13 @@ const forms = {
   checkout: async (d) => {
     let addressId = Number(d.addressId);
     if (!addressId) addressId = (await api('/api/addresses', 'POST', { name: d.name, line: d.line, city: d.city, pin: d.pin })).id;
-    const order = await api('/api/checkout', 'POST', { addressId, payment: { mode: d.mode, upi: d.upi }, coupon });
+    let payment = { mode: d.mode };
+    if (d.mode === 'ONLINE') { // pay first on the ShopKart Pay window; the order is placed only after it succeeds
+      const paymentId = await payWithGateway({ addressId, coupon });
+      if (!paymentId) { await refresh(); return null; }
+      payment = { mode: 'ONLINE', paymentId };
+    }
+    const order = await api('/api/checkout', 'POST', { addressId, payment, coupon });
     coupon = '';
     go(`#/orders?placed=${order.id}`);
     return `Order #${order.id} placed. Thank you!`;
@@ -2114,6 +2329,192 @@ document.addEventListener('toggle', (event) => {
 window.addEventListener('hashchange', () => { closeDrawer(); showSuggest(false); chrome(); render(true); });
 document.body.insertAdjacentHTML('afterbegin', `<svg class="art-defs" aria-hidden="true" focusable="false">${ART_DEFS}</svg>`);
 refresh().catch((e) => notify(e.message, true));
+
+// ShopKart Pay: the payment window shown at checkout (test mode, no real money).
+// The shop asks the server for a payment, the customer pays here, and the order is placed only
+// after the server says the payment SUCCEEDED. Card details go to /api/payments only; the server
+// checks them and keeps just the brand and last four digits.
+const TEST = {
+  cards: [['4111 1111 1111 1111', 'succeeds'], ['4000 0000 0000 0002', 'declined'], ['4000 0000 0000 9995', 'no funds']],
+  upi: [['success@upi', 'succeeds'], ['fail@upi', 'declined']],
+};
+const BANK_LIST = ['State Bank of India', 'HDFC Bank', 'ICICI Bank', 'Axis Bank', 'Kotak Mahindra Bank'];
+
+function payWithGateway({ addressId, coupon: code }) {
+  return new Promise((resolve) => {
+    let payment = null;
+    let tab = 'upi';
+    let timer = 0;
+    const root = document.createElement('div');
+    root.className = 'paygw';
+    root.innerHTML = `<div class="paygw-scrim"></div>
+      <section class="paygw-panel" role="dialog" aria-modal="true" aria-labelledby="paygw-title">
+        <header class="paygw-head">
+          <div class="paygw-brand">${icon('shield-check')}<div><b id="paygw-title">ShopKart Pay</b><span class="paygw-test">TEST MODE</span></div></div>
+          <button type="button" class="paygw-x" data-pay="close" aria-label="Cancel payment">${icon('x')}</button>
+        </header>
+        <div class="paygw-amount"><span>Paying ShopKart</span><strong>…</strong></div>
+        <div class="paygw-body" aria-live="polite"><div class="paygw-wait"><span class="paygw-spin"></span>Starting secure payment…</div></div>
+        <footer class="paygw-foot">${icon('lock')}Test mode: no real money moves. Never enter a real card or UPI ID.</footer>
+      </section>`;
+    document.body.append(root);
+    document.body.classList.add('no-scroll');
+    const body = root.querySelector('.paygw-body');
+    const back = document.activeElement;
+
+    const finish = (value) => {
+      clearInterval(timer);
+      root.remove();
+      document.body.classList.remove('no-scroll');
+      back?.focus?.();
+      resolve(value);
+    };
+    const show = (html) => { body.innerHTML = html; body.querySelector('input, button:not(.paygw-x)')?.focus(); };
+    const wait = (text) => show(`<div class="paygw-wait"><span class="paygw-spin"></span>${esc(text)}</div>`);
+    const err = (msg) => { const box = body.querySelector('.paygw-err'); if (box) { box.textContent = msg; box.hidden = false; } else notify(msg, true); };
+    const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+    const call = (path, data) => api(`/api/payments/${payment.id}/${path}`, 'POST', data);
+
+    function choose() {
+      clearInterval(timer);
+      const tabs = [['upi', 'smartphone', 'UPI'], ['card', 'credit-card', 'Card'], ['netbanking', 'landmark', 'Net banking']];
+      const panes = {
+        upi: `<form class="paygw-form" data-pay-form="upi">
+            <label class="field"><span>UPI ID</span><input name="upi" placeholder="name@bank" autocomplete="off" required></label>
+            <p class="paygw-hint">Test IDs: ${TEST.upi.map(([v, t]) => `<button type="button" class="paygw-fill" data-fill-upi="${v}">${v}</button> ${t}`).join(' · ')}</p>
+            <p class="paygw-err" hidden></p>
+            <button class="btn btn-cart btn-wide btn-big">Pay ${money(payment.amount)}</button></form>`,
+        card: `<form class="paygw-form" data-pay-form="card">
+            <label class="field"><span>Card number <b class="paygw-cardbrand"></b></span><input name="number" inputmode="numeric" autocomplete="off" placeholder="1234 5678 9012 3456" maxlength="23" required></label>
+            <div class="paygw-row"><label class="field"><span>Expiry</span><input name="expiry" inputmode="numeric" autocomplete="off" placeholder="MM/YY" maxlength="5" required></label>
+              <label class="field"><span>CVV</span><input name="cvv" type="password" inputmode="numeric" autocomplete="off" placeholder="123" maxlength="4" required></label></div>
+            <label class="field"><span>Name on card</span><input name="name" autocomplete="off" required></label>
+            <p class="paygw-hint">Test cards (any future expiry, any CVV): ${TEST.cards.map(([v, t]) => `<button type="button" class="paygw-fill" data-fill-card="${v}">${v}</button> ${t}`).join(' · ')}</p>
+            <p class="paygw-err" hidden></p>
+            <button class="btn btn-cart btn-wide btn-big">Pay ${money(payment.amount)}</button></form>`,
+        netbanking: `<form class="paygw-form" data-pay-form="netbanking"><div class="paygw-banks">
+            ${BANK_LIST.map((b, i) => `<label class="choice"><input type="radio" name="bank" value="${esc(b)}" ${i ? '' : 'checked'}><span>${icon('landmark')}${esc(b)}</span></label>`).join('')}</div>
+            <p class="paygw-err" hidden></p>
+            <button class="btn btn-cart btn-wide btn-big">Continue to bank</button></form>`,
+      };
+      show(`<div class="paygw-tabs" role="tablist">${tabs.map(([k, ic, t]) => `<button type="button" role="tab" class="paygw-tab" data-tab="${k}" aria-selected="${tab === k}">${icon(ic)}${t}</button>`).join('')}</div>${panes[tab]}`);
+    }
+
+    function otpStep() {
+      show(`<div class="paygw-step">${icon('smartphone')}<h3>Enter the OTP</h3>
+        <p>Your bank sent a 6-digit code to your mobile to confirm <b>${esc(payment.label)}</b>.</p>
+        <form class="paygw-form" data-pay-form="otp"><label class="field"><span>OTP</span><input name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" required></label>
+          <p class="paygw-hint">Test OTP: <button type="button" class="paygw-fill" data-fill-otp="123456">123456</button></p>
+          <p class="paygw-err" hidden></p><button class="btn btn-cart btn-wide btn-big">Verify and pay</button></form>
+        <button type="button" class="btn btn-link" data-pay="change">Use another method</button></div>`);
+    }
+
+    function approveStep() {
+      const upi = payment.method === 'upi';
+      let left = 300;
+      show(`<div class="paygw-step">${icon(upi ? 'smartphone' : 'landmark')}
+        <h3>${upi ? 'Approve in your UPI app' : esc(payment.label.replace('Net banking, ', ''))}</h3>
+        <p>${upi ? `We sent a request for <b>${money(payment.amount)}</b> to <b>${esc(payment.label.replace('UPI ', ''))}</b>. Open your UPI app and approve it.` : `Sign in to your bank and approve the payment of <b>${money(payment.amount)}</b> to ShopKart.`}</p>
+        ${upi ? '<p class="paygw-timer">Request expires in <b>5:00</b></p>' : ''}
+        <p class="paygw-hint">Test mode: use the buttons below in place of the ${upi ? 'UPI app' : 'bank\'s page'}.</p>
+        <div class="paygw-actions"><button type="button" class="btn btn-cart btn-big" data-pay="approve">${upi ? 'Approve in UPI app' : 'Approve payment'}</button>
+          <button type="button" class="btn btn-quiet" data-pay="decline">Decline</button></div></div>`);
+      if (upi) timer = setInterval(() => {
+        left -= 1;
+        const t = body.querySelector('.paygw-timer b');
+        if (t) t.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+        if (left <= 0) { clearInterval(timer); failed({ failure: 'The request expired before it was approved' }); }
+      }, 1000);
+    }
+
+    function failed(p) {
+      show(`<div class="paygw-step paygw-bad">${icon('x')}<h3>Payment failed</h3><p>${esc(p.failure || 'The payment did not go through')}.</p>
+        <p class="muted">No money was taken. You can try again or use another method.</p>
+        <div class="paygw-actions"><button type="button" class="btn btn-cart btn-big" data-pay="change">Try again</button></div></div>`);
+    }
+
+    async function succeeded(p) {
+      show(`<div class="paygw-step paygw-good">${icon('circle-check')}<h3>Payment successful</h3>
+        <p><b>${money(p.amount)}</b> paid with ${esc(p.label)}.</p><p class="muted">Transaction ID ${esc(p.txn)}</p>
+        <p class="paygw-wait-line"><span class="paygw-spin"></span>Placing your order…</p></div>`);
+      await pause(1100);
+      finish(p.id);
+    }
+
+    async function after(p) { // route by the status the server returned
+      payment = p;
+      if (p.status === 'SUCCEEDED') return succeeded(p);
+      if (p.status === 'FAILED') return failed(p);
+      if (p.status === 'REQUIRES_OTP') return otpStep();
+      if (p.status === 'PENDING_APPROVAL') return approveStep();
+      return choose();
+    }
+
+    root.addEventListener('click', async (ev) => {
+      const t = ev.target;
+      if (t.closest('.paygw-scrim') || t.closest('[data-pay="close"]')) return abandon();
+      const tabBtn = t.closest('[data-tab]');
+      if (tabBtn) { tab = tabBtn.dataset.tab; return choose(); }
+      const fill = t.closest('.paygw-fill');
+      if (fill) {
+        const f = body.querySelector('form');
+        if (fill.dataset.fillUpi) f.upi.value = fill.dataset.fillUpi;
+        if (fill.dataset.fillOtp) f.otp.value = fill.dataset.fillOtp;
+        if (fill.dataset.fillCard) { f.number.value = fill.dataset.fillCard; f.expiry.value = '12/30'; f.cvv.value = '123'; if (!f.name.value) f.name.value = me?.name || 'Test User'; cardBrandLabel(f); }
+        return;
+      }
+      const act = t.closest('[data-pay]')?.dataset.pay;
+      if (act === 'change') return choose();
+      if (act === 'approve' || act === 'decline') {
+        clearInterval(timer);
+        wait(act === 'approve' ? 'Confirming with your bank…' : 'Cancelling…');
+        try { await pause(800); after(await call('approve', { approved: act === 'approve' })); } catch (e) { failed({ failure: e.message }); }
+      }
+    });
+
+    function cardBrandLabel(f) {
+      const n = f.number.value.replace(/\D/g, '');
+      f.querySelector('.paygw-cardbrand').textContent = /^4/.test(n) ? 'Visa' : /^(5[1-5]|2[2-7])/.test(n) ? 'Mastercard' : /^3[47]/.test(n) ? 'Amex' : /^(60|65|81|82|508)/.test(n) ? 'RuPay' : '';
+    }
+    root.addEventListener('input', (ev) => { // format card number and expiry as the customer types
+      const el = ev.target;
+      if (el.name === 'number') { el.value = el.value.replace(/\D/g, '').slice(0, 19).replace(/(\d{4})(?=\d)/g, '$1 '); cardBrandLabel(el.form); }
+      if (el.name === 'expiry') { const d = el.value.replace(/\D/g, '').slice(0, 4); el.value = d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d; }
+      if (el.name === 'cvv' || el.name === 'otp') el.value = el.value.replace(/\D/g, '');
+    });
+
+    root.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation(); // keep the page's own form handler out of it
+      const form = ev.target;
+      const d = Object.fromEntries(new FormData(form));
+      const kind = form.dataset.payForm;
+      const btn = form.querySelector('button:not([type="button"])');
+      btn.disabled = true;
+      try {
+        if (kind === 'otp') { const p = await call('otp', { otp: d.otp }); wait('Verifying…'); await pause(700); return after(p); }
+        const p = await call('pay', { method: kind, ...d });
+        // the form data goes out of scope here; nothing about the card is kept in the page
+        wait(kind === 'card' ? 'Contacting your bank…' : kind === 'upi' ? 'Sending the request to your UPI app…' : 'Redirecting to your bank…');
+        await pause(900);
+        after(p);
+      } catch (e) {
+        btn.disabled = false;
+        err(e.message);
+      }
+    });
+    root.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); abandon(); } });
+    function abandon() {
+      if (payment && payment.status !== 'SUCCEEDED') call('cancel').catch(() => {});
+      notify('Payment cancelled. Nothing was charged.');
+      finish(null);
+    }
+
+    api('/api/payments', 'POST', { addressId, coupon: code })
+      .then((p) => { payment = p; root.querySelector('.paygw-amount strong').textContent = money(p.amount); choose(); })
+      .catch((e) => { notify(e.message, true); finish(null); });
+  });
+}
 
 // ShopKart Assistant: a shopping chatbot built into the page.
 // It runs entirely in the browser with no outside AI service. Each message goes through a small
@@ -2381,7 +2782,7 @@ refresh().catch((e) => notify(e.message, true));
     coupon: () => `<p>Two coupons work at checkout:</p><ul class="bot-list"><li><b>WELCOME10</b>: 10% off, up to Rs.200</li><li><b>FESTIVE200</b>: Rs.200 off orders of Rs.1,000 or more</li></ul><p>Enter one on the ${link('#/cart', 'cart page')}. Only one coupon per order.</p>`,
     deals: () => { lastFilters = {}; return search({ products: [], sort: 'discount', text: '' }); },
     delivery: () => `<p>Delivery is <b>free on orders of ${money(FREE_DELIVERY)} or more</b>; below that it costs Rs.40. Prime members always get free delivery in <b>1 day</b>; everyone else gets it in about 4 days. You can see the expected date on every order.</p>`,
-    payment: () => '<p>You can pay by <b>UPI</b> (paid at once and refunded automatically if you cancel) or <b>Cash on Delivery</b> for orders up to Rs.50,000. Card payments are not taken. Payments in this demo are simulated.</p>',
+    payment: () => '<p>At checkout you can <b>pay now with ShopKart Pay</b> (UPI, debit or credit card, or net banking) or choose <b>Cash on Delivery</b> for orders up to Rs.50,000. Online payments are refunded automatically if you cancel before shipping. ShopKart Pay runs in test mode, so use the test card 4111 1111 1111 1111 (OTP 123456) or UPI ID success@upi, never real details.</p>',
     returns: () => `<p>Returns and replacements aren't handled automatically yet. Raise a request on the ${link('#/help', 'Customer service')} page and pick the order; the seller will reply there. Orders that haven't shipped can simply be cancelled for a full refund.</p>`,
     account: () => (me ? `<p>You're signed in as <b>${esc(me.name)}</b>. Manage addresses, payment and Prime on ${link('#/account', 'Your Account')}.</p>`
       : `<p>${link('#/signin', 'Sign in or create an account')} with your name, mobile and email. Passwords need 8+ characters with letters and numbers; after 5 wrong tries the account locks for a minute.</p>`),
@@ -2484,7 +2885,7 @@ refresh().catch((e) => notify(e.message, true));
     if (!me) return needSignIn('check your refunds');
     const list = (await api('/api/orders')).filter((o) => o.status === 'CANCELLED');
     if (!list.length) return '<p>You have no cancelled orders, so there are no refunds to track.</p>';
-    return `<ul class="bot-list">${list.slice(0, 5).map((o) => `<li>${orderName(o)}: ${o.payment.mode === 'UPI' ? 'refund initiated to your UPI ID (simulated); it usually reaches your bank in 3-5 working days' : 'paid by Cash on Delivery, so nothing was charged'}</li>`).join('')}</ul>`;
+    return `<ul class="bot-list">${list.slice(0, 5).map((o) => `<li>${orderName(o)}: ${o.payment.mode === 'COD' ? 'paid by Cash on Delivery, so nothing was charged' : `${esc(payText(o.paymentStatus))}; refunds usually reach your account in 3-5 working days (test mode)`}</li>`).join('')}</ul>`;
   }
 
   async function cancelChoices(e) {
@@ -2508,13 +2909,13 @@ refresh().catch((e) => notify(e.message, true));
       const o = (await api('/api/orders')).find((x) => x.id === Number(arg));
       if (!o) return '<p>I couldn\'t find that order.</p>';
       flow = { type: 'cancel', orderId: o.id };
-      return `<p>Cancel <b>${orderName(o)}</b> (${money(o.bill.total)})? This can't be undone.${o.payment.mode === 'UPI' ? ' Your UPI payment will be refunded.' : ''}</p>${opts([['Yes, cancel it', `@confirm-cancel:${o.id}`], ['No, keep it', '@stop']])}`;
+      return `<p>Cancel <b>${orderName(o)}</b> (${money(o.bill.total)})? This can't be undone.${o.payment.mode !== 'COD' ? ' Your payment will be refunded.' : ''}</p>${opts([['Yes, cancel it', `@confirm-cancel:${o.id}`], ['No, keep it', '@stop']])}`;
     }
     if (name === 'confirm-cancel' && flow?.type === 'cancel' && flow.orderId === Number(arg)) {
       flow = null;
       const o = await api(`/api/orders/${arg}/cancel`, 'POST');
       if (location.hash.startsWith('#/orders')) render();
-      return `<p>Order <b>#${o.id}</b> is cancelled and the items are back in stock.${o.payment.mode === 'UPI' ? ' Refund initiated to your UPI ID (simulated).' : ''}</p>`;
+      return `<p>Order <b>#${o.id}</b> is cancelled and the items are back in stock.${o.payment.mode !== 'COD' ? ` ${esc(payText(o.paymentStatus))}.` : ''}</p>`;
     }
     return '<p>That option has expired. What would you like to do?</p>' + supportMenu();
   }
