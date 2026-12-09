@@ -492,6 +492,13 @@ body.no-scroll { overflow: hidden; }
   .bot-panel { width: 100%; height: 82vh; border-radius: 18px 18px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .bot-panel, .bot-dots i { animation: none; } }
+.bot-opts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.bot-opt { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--peacock); background: var(--peacock-wash); color: var(--peacock-dark); font: 600 .84rem var(--body); cursor: pointer; text-align: left; }
+.bot-opt:hover:not(:disabled) { background: var(--peacock); color: #fff; }
+.bot-opt:disabled { cursor: default; opacity: .45; }
+.bot-opt.bot-opt-picked { opacity: 1; background: var(--peacock); color: #fff; }
+.bot-reply { display: inline-block; margin-top: 3px; padding: 4px 8px; border-radius: 8px; background: var(--peacock-wash); color: var(--ink); }
+.bot-tickets li { margin-bottom: 6px; }
 
 .runs-here { display: block; margin-top: 6px; }
 .runs-here button { background: none; border: 0; color: #f5c56b; text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
@@ -2131,11 +2138,16 @@ refresh().catch((e) => notify(e.message, true));
     coupon: ['coupon', 'promo', 'code', 'voucher', 'welcome10', 'festive200'],
     deals: ['deal', 'deals', 'sale', 'offers', 'offer', 'discount', 'discounts', 'bargain'],
     delivery: ['delivery', 'shipping', 'deliver', 'ship', 'how long', 'prime membership', 'what is prime', 'delivery charge'],
-    payment: ['pay', 'payment', 'upi', 'cod', 'cash on delivery', 'card', 'refund money'],
-    returns: ['return', 'refund', 'replace', 'replacement', 'exchange', 'damaged', 'broken', 'defective'],
+    payment: ['pay', 'payment', 'upi', 'cod', 'cash on delivery', 'card'],
+    returns: ['return', 'replace', 'replacement', 'exchange', 'send back'],
+    complaint: ['damaged', 'broken', 'defective', 'wrong item', 'wrong product', 'missing', 'not delivered', 'not received', 'never arrived', 'late', 'delayed',
+      'problem with', 'issue with', 'complaint', 'complain', 'report a problem', 'report an issue', 'not working', 'stopped working', 'raise a request', 'raise a ticket'],
+    tickets: ['my tickets', 'ticket status', 'my requests', 'request status', 'complaint status', 'my complaints', 'support requests', 'any reply', 'seller reply', 'did the seller reply'],
+    refund: ['refund status', 'my refund', 'where is my refund', 'refund', 'money back', 'refunded'],
     account: ['sign in', 'signin', 'login', 'log in', 'register', 'sign up', 'signup', 'account', 'password', 'address'],
     seller: ['seller', 'sell', 'admin', 'seller central', 'restock'],
-    support: ['customer service', 'customer care', 'support', 'complaint', 'complain', 'contact', 'problem', 'issue', 'agent', 'human', 'talk to'],
+    support: ['customer service', 'customer care', 'support', 'help desk', 'contact', 'problem', 'issue', 'helpline'],
+    human: ['human', 'agent', 'talk to', 'speak to', 'real person', 'a person', 'executive', 'call me', 'phone number'],
     compare: ['compare', 'vs', 'versus', 'difference', 'which is better', 'better'],
     price: ['price', 'cost', 'how much', 'rate of', 'mrp'],
     stock: ['stock', 'available', 'availability', 'in stock', 'sold out'],
@@ -2250,7 +2262,11 @@ refresh().catch((e) => notify(e.message, true));
     if (score.compare && (e.allProducts.length >= 2 || e.ref === 'last')) score.compare += 3;
     if (score.deals && (e.products.length || e.category)) { score.search += score.deals; score.deals = 0; }
     if (score.cancel) score.track = 0;
-    if (score.returns && score.payment) score.payment = 0; // "refund" is about returns, not paying
+    if (score.refund && score.payment) score.payment = 0; // "refund" is about getting money back, not paying
+    if (score.complaint) { score.complaint += 1; score.track = 0; score.support = 0; score.search = 0; } // a reported problem beats everything else
+    if (score.tickets) { score.tickets += 2; score.support = 0; score.complaint = 0; }
+    if (score.returns) { score.returns += 2; score.complaint = Math.max(0, score.complaint - 1); }
+    if (score.human) { score.human += 2; score.support = 0; }
     if (score.add && (e.products.length || e.ref !== null)) score.add += 3;
     const best = Object.entries(score).sort((a, b) => b[1] - a[1])[0];
     return best[1] > 0 ? best[0] : (e.products.length ? 'search' : 'unknown');
@@ -2357,10 +2373,10 @@ refresh().catch((e) => notify(e.message, true));
   }
 
   const FIXED = {
-    greet: () => `<p>Hello${me ? ` ${esc(me.name.split(' ')[0])}` : ''}! I can find products, compare them, add them to your cart and track your orders. What are you looking for?</p>`,
+    greet: () => `<p>Hello${me ? ` ${esc(me.name.split(' ')[0])}` : ''}! I can find and compare products, add them to your cart, track or cancel orders, and help with any problem. What do you need?</p>`,
     thanks: () => '<p>You\'re welcome! Anything else I can help with?</p>',
     bye: () => '<p>Bye! Happy shopping.</p>',
-    help: () => `<p>Try asking me:</p><ul class="bot-list"><li>"headphones under 2000"</li><li>"best rated books"</li><li>"compare Echo Dot and Fire TV Stick"</li><li>"add the yoga mat to my cart"</li><li>"where is my order?"</li><li>"what coupons are there?"</li></ul>`,
+    help: () => `<p>Try asking me:</p><ul class="bot-list"><li>"headphones under 2000"</li><li>"compare Echo Dot and Fire TV Stick"</li><li>"add the yoga mat to my cart"</li><li>"where is my order?"</li><li>"my item arrived damaged"</li><li>"refund status"</li></ul>${opts([['Customer support', '@support']])}`,
     about: () => '<p>I\'m the ShopKart Assistant, built into this site. I understand shopping questions using language rules and the live shop data on this page. I\'m not a general AI like ChatGPT, so I stick to shopping on ShopKart.</p>',
     coupon: () => `<p>Two coupons work at checkout:</p><ul class="bot-list"><li><b>WELCOME10</b>: 10% off, up to Rs.200</li><li><b>FESTIVE200</b>: Rs.200 off orders of Rs.1,000 or more</li></ul><p>Enter one on the ${link('#/cart', 'cart page')}. Only one coupon per order.</p>`,
     deals: () => { lastFilters = {}; return search({ products: [], sort: 'discount', text: '' }); },
@@ -2374,14 +2390,163 @@ refresh().catch((e) => notify(e.message, true));
     support: () => `<p>You can raise a request on the ${link('#/help', 'Customer service')} page, linked to an order if you like. The seller replies there and you'll see the status change to Resolved.</p>`,
   };
 
+  // ---------- customer support ----------
+  // Guided flows keep state between messages: raising a request and cancelling an order.
+  let flow = null;
+  const ISSUES = [
+    ['late', 'Late or missing delivery'], ['damaged', 'Damaged or defective item'], ['wrong', 'Wrong item received'],
+    ['return', 'Return or replacement'], ['payment', 'Payment or refund'], ['other', 'Something else'],
+  ];
+  const ISSUE_WORDS = { late: /late|delay|not delivered|not received|missing|never arrived|where is/, damaged: /damag|broken|defect|not working|stopped working|crack/,
+    wrong: /wrong (item|product|size|colou?r)|different item/, return: /return|replace|exchange|send back/, payment: /refund|payment|charged|money/ };
+  const opts = (list) => `<div class="bot-opts">${list.map(([label, value]) => `<button type="button" class="bot-opt" data-say="${esc(value)}">${esc(label)}</button>`).join('')}</div>`;
+  const STATE = { ORDERED: 'hasn\'t shipped yet', SHIPPED: 'has shipped', OUT_FOR_DELIVERY: 'is out for delivery', DELIVERED: 'was delivered', CANCELLED: 'was cancelled' };
+  const orderName = (o) => `#${o.id} ${esc(o.bill.lines[0].name)}${o.bill.lines.length > 1 ? ` + ${o.bill.lines.length - 1} more` : ''}`;
+  const needSignIn = (what) => { safeSession.setItem('after-sign-in', location.hash || '#/'); return `<p>${link('#/signin', 'Sign in')} first and I can ${what}.</p>`; };
+
+  function supportMenu() {
+    return `<p>I'm here to help. What do you need?</p>${opts([
+      ['Problem with an order', '@ticket'], ['Track an order', 'where is my order'], ['Cancel an order', 'cancel my order'],
+      ['Refund status', 'refund status'], ['My support requests', 'my requests'], ['Talk to a person', '@human'],
+    ])}`;
+  }
+
+  async function startTicket(e = { text: '' }) {
+    if (!me) return needSignIn('raise a support request for you');
+    const list = await api('/api/orders');
+    const issue = Object.keys(ISSUE_WORDS).find((k) => ISSUE_WORDS[k].test(e.text));
+    flow = { type: 'ticket', issue, orderId: null, orders: list };
+    const named = e.orderId && list.find((o) => o.id === e.orderId);
+    if (named) return pickOrder(named.id);
+    if (!list.length) { flow.orderId = 0; return askIssue('You have no orders yet, so this request won\'t be linked to one.'); }
+    return `<p>Sorry about that. Which order is it about?</p>${opts([...list.slice(0, 5).map((o) => [`#${o.id} ${o.bill.lines[0].name}`.slice(0, 40), `@order:${o.id}`]), ['Not about an order', '@order:0']])}`;
+  }
+
+  function pickOrder(id) {
+    flow.orderId = Number(id);
+    const o = flow.orders.find((x) => x.id === Number(id));
+    return askIssue(o ? `Got it: <b>${orderName(o)}</b>, which ${STATE[o.status]}.` : 'Okay, not linked to an order.');
+  }
+
+  function askIssue(lead) {
+    if (flow.issue) return askDetails(lead);
+    return `<p>${lead} What went wrong?</p>${opts(ISSUES.map(([k, t]) => [t, `@issue:${k}`]))}`;
+  }
+
+  function askDetails(lead = '') {
+    flow.step = 'details';
+    const o = flow.orders.find((x) => x.id === flow.orderId);
+    let tip = '';
+    if (flow.issue === 'late' && o && !['DELIVERED', 'CANCELLED'].includes(o.status)) tip = `<p class="muted">This order ${STATE[o.status]} and is expected by <b>${day(o.expectedDelivery)}</b>. If it hasn't come by then, the seller will look into it.</p>`;
+    if (flow.issue === 'damaged') tip = '<p class="muted">Please keep the item and its packaging until the seller replies.</p>';
+    if (flow.issue === 'payment' && o?.paymentStatus) tip = `<p class="muted">Payment status for this order: <b>${esc(o.paymentStatus)}</b>.</p>`;
+    if (flow.issue === 'late' && o && o.status === 'ORDERED') tip += `<p class="muted">It hasn't shipped yet, so you could also cancel it for a full refund.</p>`;
+    return `${lead ? `<p>${lead}</p>` : ''}${tip}<p>Please describe the problem in a sentence or two.</p>`;
+  }
+
+  function confirmTicket(text) {
+    if (text.trim().length < 10) return '<p>Could you add a little more detail (at least 10 characters)?</p>';
+    flow.message = text.trim().slice(0, 1000);
+    flow.step = 'confirm';
+    const o = flow.orders.find((x) => x.id === flow.orderId);
+    const issue = ISSUES.find(([k]) => k === (flow.issue || 'other'))[1];
+    return `<p>Here's your request:</p><ul class="bot-list"><li><b>Topic:</b> ${issue}</li><li><b>Order:</b> ${o ? orderName(o) : 'None'}</li><li><b>Details:</b> ${esc(flow.message)}</li></ul>
+      <p>Send it to the seller?</p>${opts([['Send request', '@submit'], ['Don\'t send', '@stop']])}`;
+  }
+
+  async function submitTicket() {
+    const issue = ISSUES.find(([k]) => k === (flow.issue || 'other'))[1];
+    const t = await api('/api/tickets', 'POST', { orderId: flow.orderId || undefined, subject: issue, message: flow.message });
+    flow = null;
+    return `<p>Done. Request <b>#${t.id}</b> is <b>open</b> and has gone to the seller. Their reply will appear here when you ask "my requests", and on the ${link('#/help', 'Customer service')} page.</p>`;
+  }
+
+  async function myTickets() {
+    if (!me) return needSignIn('show your support requests');
+    const list = (await api('/api/tickets')).slice().reverse();
+    if (!list.length) return `<p>You haven't raised any support requests.</p>${opts([['Raise a request', '@ticket']])}`;
+    try { safeSeen(list); } catch {}
+    return `<ul class="bot-list bot-tickets">${list.slice(0, 5).map((t) => `<li><b>#${t.id} ${esc(t.subject)}</b>${t.orderId ? ` (order #${t.orderId})` : ''}: ${t.status === 'RESOLVED' ? 'Resolved' : 'Open, waiting for the seller'}
+      ${t.reply ? `<br><span class="bot-reply">Seller: ${esc(t.reply)}</span>` : ''}</li>`).join('')}</ul>`;
+  }
+  // remember which replies the customer has seen, so new ones can be announced when the chat opens
+  const SEEN = 'shopkart-seen-replies';
+  const safeSeen = (list) => safeLocal.setItem(SEEN, JSON.stringify(list.filter((t) => t.reply).map((t) => t.id)));
+  async function newReplies() {
+    if (!me || me.role === 'ADMIN') return '';
+    let seen = [];
+    try { seen = JSON.parse(safeLocal.getItem(SEEN) || '[]'); } catch {}
+    const fresh = (await api('/api/tickets')).filter((t) => t.reply && !seen.includes(t.id));
+    return fresh.length ? `<p><b>Update:</b> the seller replied to ${fresh.length === 1 ? `request #${fresh[0].id}` : `${fresh.length} of your requests`}.</p>${opts([['Show replies', 'my requests']])}` : '';
+  }
+
+  async function refunds() {
+    if (!me) return needSignIn('check your refunds');
+    const list = (await api('/api/orders')).filter((o) => o.status === 'CANCELLED');
+    if (!list.length) return '<p>You have no cancelled orders, so there are no refunds to track.</p>';
+    return `<ul class="bot-list">${list.slice(0, 5).map((o) => `<li>${orderName(o)}: ${o.payment.mode === 'UPI' ? 'refund initiated to your UPI ID (simulated); it usually reaches your bank in 3-5 working days' : 'paid by Cash on Delivery, so nothing was charged'}</li>`).join('')}</ul>`;
+  }
+
+  async function cancelChoices(e) {
+    if (!me) return needSignIn('cancel an order');
+    const list = (await api('/api/orders')).filter((o) => o.status === 'ORDERED' && (!e.orderId || o.id === e.orderId));
+    if (!list.length) return `<p>There's nothing I can cancel: orders can only be cancelled before they ship. For a shipped order, I can raise a request with the seller.</p>${opts([['Report a problem', '@ticket']])}`;
+    if (e.orderId || list.length === 1) return command(`@cancel:${list[0].id}`); // only one candidate: go straight to the confirmation
+    return `<p>Which order do you want to cancel?</p>${opts(list.slice(0, 5).map((o) => [`#${o.id} ${o.bill.lines[0].name}`.slice(0, 40), `@cancel:${o.id}`]))}`;
+  }
+
+  async function command(cmd) {
+    const [name, arg] = cmd.slice(1).split(':');
+    if (name === 'stop') { flow = null; return '<p>Okay, cancelled. Anything else?</p>'; }
+    if (name === 'ticket') return startTicket();
+    if (name === 'support') return supportMenu();
+    if (name === 'human') return `<p>I'll connect you with the seller's support team. They read every request and reply here and on the ${link('#/help', 'Customer service')} page. Tell me what happened and I'll pass it on.</p>${opts([['Raise a request', '@ticket'], ['Not now', '@stop']])}`;
+    if (name === 'order' && flow?.type === 'ticket') return pickOrder(arg);
+    if (name === 'issue' && flow?.type === 'ticket') { flow.issue = arg; return askDetails(); }
+    if (name === 'submit' && flow?.step === 'confirm') return submitTicket();
+    if (name === 'cancel') {
+      const o = (await api('/api/orders')).find((x) => x.id === Number(arg));
+      if (!o) return '<p>I couldn\'t find that order.</p>';
+      flow = { type: 'cancel', orderId: o.id };
+      return `<p>Cancel <b>${orderName(o)}</b> (${money(o.bill.total)})? This can't be undone.${o.payment.mode === 'UPI' ? ' Your UPI payment will be refunded.' : ''}</p>${opts([['Yes, cancel it', `@confirm-cancel:${o.id}`], ['No, keep it', '@stop']])}`;
+    }
+    if (name === 'confirm-cancel' && flow?.type === 'cancel' && flow.orderId === Number(arg)) {
+      flow = null;
+      const o = await api(`/api/orders/${arg}/cancel`, 'POST');
+      if (location.hash.startsWith('#/orders')) render();
+      return `<p>Order <b>#${o.id}</b> is cancelled and the items are back in stock.${o.payment.mode === 'UPI' ? ' Refund initiated to your UPI ID (simulated).' : ''}</p>`;
+    }
+    return '<p>That option has expired. What would you like to do?</p>' + supportMenu();
+  }
+
   async function reply(raw) {
     if (!catalogue.length) await loadCatalogue();
+    if (raw.startsWith('@')) return command(raw);
+    if (/^(stop|cancel that|never ?mind|forget it|exit|quit)$/i.test(raw.trim()) && flow) return command('@stop');
+    if (flow?.type === 'ticket' && flow.step === 'confirm' && /^(yes|send|submit|ok|okay|sure)\b/i.test(raw.trim())) return submitTicket();
     const e = understand(raw);
+    if (flow?.type === 'ticket' && flow.step === 'details') {
+      // a short message that is clearly a new request ("cancel order 40001", "my cart") leaves the form; anything else is the description
+      const switching = raw.trim().split(/\s+/).length <= 5 && ['cancel', 'track', 'cart', 'tickets', 'refund', 'add', 'compare', 'help', 'human', 'support', 'greet', 'coupon', 'deals'].includes(e.intent);
+      if (!switching) return confirmTicket(raw);
+    }
+    if (flow?.type === 'ticket' && !flow.step) { // still choosing order or issue: accept typed answers
+      if (e.orderId && flow.orders.some((o) => o.id === e.orderId) && flow.orderId === null) return pickOrder(e.orderId);
+      const issue = Object.keys(ISSUE_WORDS).find((k) => ISSUE_WORDS[k].test(e.text));
+      if (issue && flow.orderId !== null) { flow.issue = issue; return askDetails(); }
+    }
+    flow = null; // anything else starts a new topic
     switch (e.intent) {
+      case 'complaint': return startTicket(e);
+      case 'tickets': return myTickets();
+      case 'refund': return refunds();
+      case 'support': return supportMenu();
+      case 'human': return command('@human');
+      case 'returns': return startTicket({ ...e, text: `${e.text} return` });
       case 'add': return addToCart(e);
       case 'cart': return cart();
       case 'track': return orders(e);
-      case 'cancel': return orders(e, true);
+      case 'cancel': return cancelChoices(e);
       case 'compare': return compare(e);
       case 'price':
       case 'stock': {
@@ -2400,13 +2565,13 @@ refresh().catch((e) => notify(e.message, true));
   }
 
   // ---------- chat window ----------
-  const CHIPS = ['Today\'s deals', 'Headphones under 2000', 'Best rated books', 'Track my order', 'Coupons'];
+  const CHIPS = ['Customer support', 'Track my order', 'Today\'s deals', 'Headphones under 2000', 'Refund status', 'Coupons'];
   const root = document.createElement('div');
   root.className = 'bot';
   root.innerHTML = `
     <button type="button" class="bot-launch" aria-expanded="false" aria-controls="bot-panel">${icon('bot')}<span>Ask ShopKart</span></button>
     <section class="bot-panel" id="bot-panel" role="dialog" aria-label="ShopKart Assistant" hidden>
-      <header class="bot-head"><span class="bot-avatar">${icon('bot')}</span><div><b>ShopKart Assistant</b><span>Finds products, compares, tracks orders</span></div>
+      <header class="bot-head"><span class="bot-avatar">${icon('bot')}</span><div><b>ShopKart Assistant</b><span>Shopping help and customer support</span></div>
         <button type="button" class="btn btn-round bot-close" aria-label="Close assistant">${icon('x')}</button></header>
       <div class="bot-log" role="log" aria-live="polite"></div>
       <div class="bot-chips">${CHIPS.map((c) => `<button type="button" class="bot-chip">${esc(c)}</button>`).join('')}</div>
@@ -2428,14 +2593,14 @@ refresh().catch((e) => notify(e.message, true));
     return el;
   }
   let busy = false;
-  async function ask(text) {
+  async function ask(text, value = text) {
     text = text.trim();
     if (!text || busy) return;
     busy = true;
     bubble(esc(text), 'user');
     const typing = bubble('<span class="bot-dots"><i></i><i></i><i></i></span>', 'them');
     try {
-      const [html] = await Promise.all([reply(text), new Promise((r) => setTimeout(r, 350))]);
+      const [html] = await Promise.all([reply(value.trim()), new Promise((r) => setTimeout(r, 350))]);
       typing.innerHTML = html;
     } catch (err) {
       typing.innerHTML = `<p>${esc(err.message)}</p>`;
@@ -2450,7 +2615,10 @@ refresh().catch((e) => notify(e.message, true));
     launch.setAttribute('aria-expanded', String(on));
     root.classList.toggle('bot-open', on);
     if (on) {
-      if (!log.children.length) bubble(FIXED.greet(), 'them');
+      if (!log.children.length) {
+        bubble(FIXED.greet(), 'them');
+        newReplies().then((html) => { if (html) bubble(html, 'them'); }).catch(() => {});
+      }
       input.focus();
     } else launch.focus();
   }
@@ -2465,7 +2633,16 @@ refresh().catch((e) => notify(e.message, true));
     ask(text);
   });
   // links inside answers navigate the shop; on phones the panel closes so the page is visible
-  log.addEventListener('click', (ev) => { if (ev.target.closest('a[href^="#/"]') && !matchMedia('(min-width: 720px)').matches) open(false); });
+  log.addEventListener('click', (ev) => {
+    const opt = ev.target.closest('.bot-opt');
+    if (opt && !busy) { // answer buttons: each set can be used once
+      opt.closest('.bot-opts').classList.add('bot-opts-used');
+      opt.classList.add('bot-opt-picked');
+      opt.closest('.bot-opts').querySelectorAll('button').forEach((b) => { b.disabled = true; });
+      return ask(opt.textContent, opt.dataset.say);
+    }
+    if (ev.target.closest('a[href^="#/"]') && !matchMedia('(min-width: 720px)').matches) open(false);
+  });
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !panel.hidden && panel.contains(document.activeElement)) open(false); });
 
   window.shopAssistant = { understand, reply }; // used by the tests
