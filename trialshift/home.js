@@ -53,7 +53,5 @@ $('card').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!
   if(b.dataset.g){S.g.push(+b.dataset.g);draw(true);const c=$('card');c.classList.remove('punch');void c.offsetWidth;c.classList.add('punch');(S.g.length===R[S.r].q.length?$('fin'):c.querySelector('[data-g]')).focus({preventScroll:true})}
   else{pick(+b.dataset.r);$('card').querySelector('[data-g]').focus({preventScroll:true});$('card').parentNode.scrollIntoView({block:'nearest'})}});
 $('card').addEventListener('change',ev=>{if(ev.target.id==='role'){pick(+ev.target.value);$('role').focus({preventScroll:true})}});
-$('ticks').innerHTML=Array.from({length:12},(_,i)=>`<line x1="60" y1="12" x2="60" y2="${i%3?17:22}" transform="rotate(${i*30} 60 60)"/>`).join('');
-const tick=()=>{const d=new Date(),m=d.getMinutes();$('mm').setAttribute('transform',`rotate(${m*6} 60 60)`);$('hh').setAttribute('transform',`rotate(${(d.getHours()%12)*30+m/2} 60 60)`)};tick();setInterval(tick,15000);
 draw();
 }

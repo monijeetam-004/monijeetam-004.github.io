@@ -2,11 +2,22 @@
 {
 const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const copy=async(b,text,box)=>{const was=b.dataset.was||(b.dataset.was=b.textContent);try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch{if(box){getSelection().selectAllChildren(box);b.textContent='Selected, now copy it'}else b.textContent="Couldn't copy"}setTimeout(()=>b.textContent=was,2500)};
+const copy=async(b,text,box)=>{const was=b.dataset.was||(b.dataset.was=b.textContent);try{await navigator.clipboard.writeText(text);b.textContent=$('form')?.dataset.copied||'Copied'}catch{if(box){getSelection().selectAllChildren(box);if(!$('form')?.dataset.lang)b.textContent='Selected, now copy it'}else b.textContent="Couldn't copy"}setTimeout(()=>b.textContent=was,2500)};
 
 // Phone menu
 const nav=document.querySelector('nav.top'),menu=$('menu');
-menu.addEventListener('click',()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open')));
+menu?.addEventListener('click',()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open')));
+
+// Language button: our own pages first, then Google Translate for the rest
+{const SITE='https://monijeetam-004.github.io/trialshift/',G='https://monijeetam--004-github-io.translate.goog/trialshift/',L=$('lang'),base=location.hostname.endsWith('translate.goog')?SITE:'';
+L.addEventListener('change',()=>{const v=L.value,here=location.pathname.split('/').pop()||'index.html';
+  location.href=v==='en'?base+'index.html':v.startsWith('gt:')?G+(document.body.classList.contains('tr')?'index.html':here)+'?_x_tr_sl=en&_x_tr_tl='+v.slice(3):base+v+'.html'});
+// Coming back with the browser's Back button should show the language of this page
+addEventListener('pageshow',()=>{L.value=[...L.options].find(o=>o.defaultSelected)?.value||'en'})}
+
+// The punch clock shows the visitor's own time
+if($('ticks')){$('ticks').innerHTML=Array.from({length:12},(_,i)=>`<line x1="60" y1="12" x2="60" y2="${i%3?17:22}" transform="rotate(${i*30} 60 60)"/>`).join('');
+const tick=()=>{const d=new Date(),m=d.getMinutes();$('mm').setAttribute('transform',`rotate(${m*6} 60 60)`);$('hh').setAttribute('transform',`rotate(${(d.getHours()%12)*30+m/2} 60 60)`)};tick();setInterval(tick,15000);}
 
 // Approval slips: approve, refuse, then see it again
 document.addEventListener('click',ev=>{
@@ -74,12 +85,12 @@ if($('g-in')){
 // Contact: write the request, then copy it and open the chat
 if($('form')){
   const want=new URLSearchParams(location.search).get('service');if(want&&all('option',$('f-service')).some(o=>o.dataset.s===want))$('f-service').value=all('option',$('f-service')).find(o=>o.dataset.s===want).value;
-  $('form').addEventListener('submit',ev=>{ev.preventDefault();const v=i=>$(i).value.trim();
+  $('form').addEventListener('submit',ev=>{ev.preventDefault();const v=i=>$(i)?.value.trim()||'',T=$('form').dataset;
     const miss=[['f-name','your name'],['f-biz','your business'],['f-con','an email or phone number']].filter(x=>!v(x[0]));
     const bad=!miss.length&&!/^\S+@\S+\.\S+$/.test(v('f-con'))&&v('f-con').replace(/\D/g,'').length<10;
-    $('f-err').hidden=!miss.length&&!bad;$('f-err').textContent=miss.length?`Add ${miss.map(x=>x[1]).join(', ')}.`:'Check the email or phone number, so we can reply.';
+    $('f-err').hidden=!miss.length&&!bad;$('f-err').textContent=T.miss?T.miss:miss.length?`Add ${miss.map(x=>x[1]).join(', ')}.`:'Check the email or phone number, so we can reply.';
     if(miss.length||bad){$('out').hidden=true;$(miss.length?miss[0][0]:'f-con').focus();return}
-    $('msg').textContent=`Hi Trialshift, I'd like to book a trial.\n\nName: ${v('f-name')}\nBusiness: ${v('f-biz')}\nReply to: ${v('f-con')}\nService: ${v('f-service')}\nBest time to talk: ${v('f-time')}\nWhat takes up time now: ${v('f-job')||'Happy to explain on a call'}`;
+    $('msg').textContent=`Hi Trialshift, I'd like to book a trial.\n\nName: ${v('f-name')}\nBusiness: ${v('f-biz')}\nReply to: ${v('f-con')}\nService: ${$('f-service').selectedOptions[0].dataset.en||v('f-service')}${T.lang?'\nLanguage: '+document.querySelector('#lang option[value="'+T.lang+'"]').textContent:''}${v('f-time')?'\nBest time to talk: '+v('f-time'):''}\nWhat takes up time now: ${v('f-job')||'Happy to explain on a call'}`;
     $('out').hidden=false;$('out').focus()});
   $('copy').addEventListener('click',()=>copy($('copy'),$('msg').textContent,$('msg')));
 }
