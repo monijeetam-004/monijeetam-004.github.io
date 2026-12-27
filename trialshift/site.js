@@ -56,10 +56,10 @@ if($('q')){
 // Prices: is it worth it?
 if($('c-msg')){
   const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-  const calc=()=>{const v=i=>Math.max(0,+$(i).value||0),h=v('c-msg')*v('c-min')*26/60,s=h*v('c-share')/100,w=s*v('c-rate'),fee=4000,net=w-fee;
+  const calc=()=>{const v=i=>Math.max(0,+$(i).value||0),h=v('c-msg')*v('c-min')*26/60,s=h*v('c-share')/100,w=s*v('c-rate'),fee=1999,net=w-fee;
     $('c-pct').textContent=v('c-share')+'%';$('c-h').textContent=Math.round(s)+' hours';
     $('c-t').textContent=`You spend about ${Math.round(h)} hours a month on this work. If an agent handled ${v('c-share')}% of it, that time would be worth ${inr(w)}.`;
-    $('c-v').textContent=net>0?`After the ₹4,000 starting fee, you'd be about ${inr(net)} a month ahead, before setup.`:`That is less than the ₹4,000 starting fee, so an agent may not pay for itself yet.`};
+    $('c-v').textContent=net>0?`After the ₹1,999 starting fee, you'd be about ${inr(net)} a month ahead, before setup.`:`That is less than the ₹1,999 starting fee, so an agent may not pay for itself yet.`};
   for(const i of['c-msg','c-min','c-rate','c-share'])$(i).addEventListener('input',calc);calc();
 }
 
@@ -90,7 +90,7 @@ if($('form')){
     const bad=!miss.length&&!/^\S+@\S+\.\S+$/.test(v('f-con'))&&v('f-con').replace(/\D/g,'').length<10;
     $('f-err').hidden=!miss.length&&!bad;$('f-err').textContent=T.miss?T.miss:miss.length?`Add ${miss.map(x=>x[1]).join(', ')}.`:'Check the email or phone number, so we can reply.';
     if(miss.length||bad){$('out').hidden=true;$(miss.length?miss[0][0]:'f-con').focus();return}
-    $('msg').textContent=`Hi Trialshift, I'd like to book a trial.\n\nName: ${v('f-name')}\nBusiness: ${v('f-biz')}\nReply to: ${v('f-con')}\nService: ${$('f-service').selectedOptions[0].dataset.en||v('f-service')}${T.lang?'\nLanguage: '+document.querySelector('#lang option[value="'+T.lang+'"]').textContent:''}${v('f-time')?'\nBest time to talk: '+v('f-time'):''}\nWhat takes up time now: ${v('f-job')||'Happy to explain on a call'}`;
+    $('msg').textContent=`Hi Trialshift, I'd like to book ${T.lang?'a demo':v('f-deal').startsWith('A quote')?'a call about a quote':'this: '+v('f-deal')}.\n\nName: ${v('f-name')}\nBusiness: ${v('f-biz')}\nReply to: ${v('f-con')}\nService: ${$('f-service').selectedOptions[0].dataset.en||v('f-service')}${T.lang?'\nLanguage: '+document.querySelector('#lang option[value="'+T.lang+'"]').textContent:''}${v('f-time')?'\nBest time to talk: '+v('f-time'):''}\nWhat takes up time now: ${v('f-job')||'Happy to explain on a call'}`;
     $('out').hidden=false;$('out').focus()});
   $('copy').addEventListener('click',()=>copy($('copy'),$('msg').textContent,$('msg')));
 }
