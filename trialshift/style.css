@@ -90,3 +90,4 @@ input,textarea,.field{width:100%;font:17px/1.4 Archivo,Arial,sans-serif;color:#4
 @media(max-width:860px){.tsv{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.tsv{grid-template-columns:minmax(0,1fr)}}
 [dir=rtl] nav.top .logo{margin-right:0;margin-left:auto}[dir=rtl] .price td,[dir=rtl] .price th{text-align:right;padding:24px 0 24px 24px}.nastaliq,.nastaliq p,.nastaliq li,.nastaliq label{line-height:2.2}.nastaliq h1,.nastaliq h2,.nastaliq strong,.nastaliq .price th,.nastaliq .price b{line-height:1.9!important}.nastaliq .btn,.nastaliq button{line-height:2}
 @media(max-width:560px){.tr nav.top .btn{display:none}}
+.price b+p{font-size:17px;margin-top:6px}
