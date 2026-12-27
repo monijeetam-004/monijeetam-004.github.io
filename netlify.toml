@@ -1,0 +1,5 @@
+# Lets Netlify publish only the Trialshift folder of this repository.
+[build]
+  publish = "trialshift"
+  command = ""
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- trialshift netlify.toml"
